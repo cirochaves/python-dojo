@@ -1,0 +1,140 @@
+{
+  "versao": 1,
+  "titulo": "A Senda do Dojo",
+  "circulos": [
+    {
+      "slug": "circulo-1",
+      "titulo": "Círculo I — O Aprendiz",
+      "descricao": "A linguagem no osso: dizer, guardar, decidir, repetir.",
+      "modulos": ["modulo-01", "modulo-02", "modulo-03", "modulo-04"]
+    },
+    {
+      "slug": "circulo-2",
+      "titulo": "Círculo II — O Artesão",
+      "descricao": "Código que se organiza, se reusa e não quebra em silêncio.",
+      "modulos": ["modulo-05", "modulo-06", "modulo-07", "modulo-08"]
+    },
+    {
+      "slug": "circulo-3",
+      "titulo": "Círculo III — O Oficial",
+      "descricao": "O ofício em volta do código: ambiente, estilo e o jeito pythônico.",
+      "modulos": ["modulo-09", "modulo-10", "modulo-11"]
+    },
+    {
+      "slug": "circulo-4",
+      "titulo": "Círculo IV — O Invocador",
+      "descricao": "Construir com modelos de IA sem virar refém deles.",
+      "modulos": ["modulo-12"]
+    }
+  ],
+  "modulos": [
+    {
+      "slug": "modulo-01",
+      "ordem": 1,
+      "titulo": "O Primeiro Feitiço",
+      "resumo": "Rodar código, guardar valores, tipos, texto, números, entrada e o primeiro erro.",
+      "referencia": "Curso Intensivo de Python, caps. 1–2",
+      "quests": 7,
+      "status": "pronto"
+    },
+    {
+      "slug": "modulo-02",
+      "ordem": 2,
+      "titulo": "A Fileira de Runas",
+      "resumo": "Listas: criar, acessar, alterar, fatiar, percorrer, ordenar.",
+      "referencia": "Curso Intensivo, caps. 3–4",
+      "quests": 6,
+      "status": "pronto"
+    },
+    {
+      "slug": "modulo-03",
+      "ordem": 3,
+      "titulo": "A Bifurcação",
+      "resumo": "if/elif/else, operadores lógicos, laço while, break e continue.",
+      "referencia": "Curso Intensivo, caps. 5 e 7",
+      "quests": 6,
+      "status": "planejado"
+    },
+    {
+      "slug": "modulo-04",
+      "ordem": 4,
+      "titulo": "O Grimório de Chaves",
+      "resumo": "Dicionários, aninhamento, percorrer pares. Conjuntos.",
+      "referencia": "Curso Intensivo, cap. 6",
+      "quests": 6,
+      "status": "planejado"
+    },
+    {
+      "slug": "modulo-05",
+      "ordem": 5,
+      "titulo": "Feitiços Nomeados",
+      "resumo": "Funções: parâmetros, retorno, valores padrão, argumentos nomeados, escopo, módulos.",
+      "referencia": "Curso Intensivo, cap. 8",
+      "quests": 7,
+      "status": "planejado"
+    },
+    {
+      "slug": "modulo-06",
+      "ordem": 6,
+      "titulo": "Criaturas de Molde",
+      "resumo": "Classes, atributos, métodos, herança e composição.",
+      "referencia": "Curso Intensivo, cap. 9",
+      "quests": 6,
+      "status": "planejado"
+    },
+    {
+      "slug": "modulo-07",
+      "ordem": 7,
+      "titulo": "Pergaminhos e Falhas",
+      "resumo": "Ler e gravar arquivos, JSON, exceções e try/except.",
+      "referencia": "Curso Intensivo, cap. 10",
+      "quests": 6,
+      "status": "planejado"
+    },
+    {
+      "slug": "modulo-08",
+      "ordem": 8,
+      "titulo": "A Prova de Fogo",
+      "resumo": "Testes automatizados com pytest: o que testar e por quê.",
+      "referencia": "Curso Intensivo, cap. 11; Eng. de Software Moderna",
+      "quests": 5,
+      "status": "planejado"
+    },
+    {
+      "slug": "modulo-09",
+      "ordem": 9,
+      "titulo": "A Forja",
+      "resumo": "Ambiente virtual, pip, estrutura de projeto, PEP 8, Git no dia a dia.",
+      "referencia": "Guia do Mochileiro Python",
+      "quests": 6,
+      "status": "planejado"
+    },
+    {
+      "slug": "modulo-10",
+      "ordem": 10,
+      "titulo": "A Via Pythônica",
+      "resumo": "Compreensões, desempacotamento, enumerate/zip — idiomático vs. traduzido.",
+      "referencia": "Python Eficaz; Python Fluente vol. 1",
+      "quests": 6,
+      "status": "planejado"
+    },
+    {
+      "slug": "modulo-11",
+      "ordem": 11,
+      "titulo": "A Ordem dos Construtores",
+      "resumo": "Ágil, histórias de usuário, MVP, dívida técnica, refatoração, code review.",
+      "referencia": "Engenharia de Software Moderna (Valente)",
+      "quests": 6,
+      "status": "planejado"
+    },
+    {
+      "slug": "modulo-12",
+      "ordem": 12,
+      "titulo": "O Chamado do Oráculo",
+      "resumo": "Modelos de fundação, prompt, contexto, RAG, avaliação e custo.",
+      "referencia": "AI Engineering (Chip Huyen)",
+      "quests": 6,
+      "status": "planejado"
+    }
+  ]
+}
