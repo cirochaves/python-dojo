@@ -1,0 +1,21 @@
+{
+  "slug": "modulo-02",
+  "titulo": "A Fileira de Runas",
+  "ordem": 2,
+  "quests": [
+    {
+      "slug": "m02-q01-a-arca-do-aventureiro",
+      "titulo": "A Arca do Aventureiro",
+      "raridade": "comum",
+      "xp": 70,
+      "resumo": "Guardar muitas coisas num nome só — e alcançar qualquer uma pelo número do bolso."
+    },
+    {
+      "slug": "m02-q02-forjar-e-descartar",
+      "titulo": "Forjar e Descartar",
+      "raridade": "comum",
+      "xp": 80,
+      "resumo": "Acrescentar, trocar e remover itens de uma lista que já existe."
+    }
+  ]
+}

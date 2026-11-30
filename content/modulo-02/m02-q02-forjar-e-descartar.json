@@ -1,0 +1,434 @@
+{
+  "slug": "m02-q02-forjar-e-descartar",
+  "titulo": "Forjar e Descartar",
+  "raridade": "comum",
+  "xp": 80,
+  "resumo": "Acrescentar, trocar e remover itens de uma lista que já existe.",
+  "licao": [
+    {
+      "tipo": "texto",
+      "conteudo": "Na quest passada a lista ficou parada. Você criou, olhou, contou — mas nunca mudou nada.\n\nInventário de verdade não funciona assim. O aventureiro acha item novo, bebe a poção, quebra a espada. A mochila muda **durante** o jogo, e o programa tem que acompanhar."
+    },
+    {
+      "tipo": "analogia",
+      "conteudo": "Existem dois tipos de recipiente.\n\nO **pergaminho lacrado**: escreveu, selou, acabou. Se precisar mudar uma palavra, você joga fora e escreve outro do zero.\n\nA **mochila aberta**: continua sendo a mesma mochila o tempo todo, mas você tira e põe coisas o dia inteiro.\n\nA lista é a mochila. Isso tem nome em programação: a lista é **mutável** — pode ser alterada depois de criada, sem virar uma lista nova. Guarde a palavra, ela volta em quests futuras com consequências que agora não dá para explicar."
+    },
+    {
+      "tipo": "previsao",
+      "conteudo": "Sendo `inventario = [\"espada\", \"poção\", \"mapa\"]`, o que acontece ao rodar `inventario[1] = \"elixir\"`?",
+      "opcoes": [
+        "dá erro: não se pode escrever em lista",
+        "a lista vira ['espada', 'elixir', 'mapa']",
+        "cria uma segunda lista com a mudança"
+      ],
+      "correta": 1,
+      "comentario": "O colchete que você usou para **ler** também serve para **escrever**. A lista é a mesma — o bolso 1 passou a guardar outra coisa."
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "inventario = [\"espada\", \"poção\", \"mapa\"]\n\ninventario[1] = \"elixir\"\nprint(inventario)"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "['espada', 'elixir', 'mapa']"
+    },
+    {
+      "tipo": "dissecacao",
+      "conteudo": "**`inventario[1]` do lado esquerdo do `=`** — essa é a novidade. Até agora o colchete aparecia do lado direito, para pegar um valor. Do lado esquerdo, ele vira um **destino**: \"guarde isso no bolso 1\".\n\nÉ a mesma lógica de `x = 5`, só que o alvo não é uma variável inteira, é um bolso dentro dela.\n\n**O que aconteceu com `\"poção\"`?** Sumiu. A atribuição **substitui**, não empurra nem guarda o antigo. Se você precisava daquele valor, tinha que ter salvo antes.\n\n**A lista continua sendo a mesma.** Não nasceu uma cópia nova. Isso parece detalhe irrelevante agora e vira o assunto mais importante da quest 3."
+    },
+    {
+      "tipo": "dica",
+      "conteudo": "Isso só funciona em bolso que **já existe**. `inventario[1] = \"elixir\"` numa lista de 3 itens funciona; numa lista de 1 item, não. Atribuir não cria bolso novo — para isso existem os métodos das próximas etapas."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Para pôr um item novo no fim da lista, use `append` — do inglês *anexar*."
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "inventario = [\"espada\", \"poção\", \"mapa\"]\n\ninventario.append(\"tocha\")\nprint(inventario)\nprint(len(inventario))"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "['espada', 'poção', 'mapa', 'tocha']\n4"
+    },
+    {
+      "tipo": "dissecacao",
+      "conteudo": "**`inventario.append(...)`** — repare no **ponto**. Essa é uma sintaxe nova: você não chama `append(inventario, \"tocha\")`, você chama `append` **a partir da** lista.\n\nO ponto significa \"pertence a\". `append` não é uma função solta como `print` ou `len` — é um **método**, uma função que vem grudada num tipo. Toda lista tem o seu.\n\n**`(\"tocha\")`** — os parênteses de sempre, com o item a acrescentar dentro. Um item só.\n\n**A lista mudou no lugar.** `len` era 3 e virou 4, sem ninguém escrever `inventario = ` nada. O método mexeu na mochila diretamente."
+    },
+    {
+      "tipo": "aviso",
+      "conteudo": "`append` **não devolve a lista nova.** Ele mexe na lista existente e devolve `None` — o valor que em Python significa \"nada aqui\".\n\nQuem vem de outras linguagens (ou de intuição) tenta escrever `inventario = inventario.append(\"tocha\")` e destrói a própria lista. Veja:"
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "inventario = [\"espada\", \"poção\"]\n\nresultado = inventario.append(\"tocha\")\nprint(resultado)\nprint(inventario)"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "None\n['espada', 'poção', 'tocha']"
+    },
+    {
+      "tipo": "dica",
+      "conteudo": "A regra, e ela vale para quase todos os métodos desta quest: **chame o método sozinho, numa linha só dele.**\n\n✅ `inventario.append(\"tocha\")`\n❌ `inventario = inventario.append(\"tocha\")`\n\nA segunda linha joga a lista fora e guarda `None` no lugar. O programa não reclama na hora — só quebra depois, longe, quando alguém tentar usar `inventario`."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Na quest passada você viu a lista vazia `[]` e ela pareceu inútil. Com `append`, ela vira o ponto de partida mais comum de todos:"
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "mochila = []\n\nmochila.append(\"corda\")\nmochila.append(\"lanterna\")\nmochila.append(\"ração\")\n\nprint(mochila)\nprint(len(mochila))"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "['corda', 'lanterna', 'ração']\n3"
+    },
+    {
+      "tipo": "dica",
+      "conteudo": "Esse é o padrão de construir uma lista aos poucos: **crie vazia, vá acrescentando.** Serve quando você não sabe de antemão quantos itens vão entrar — que é quase sempre, em programa de verdade.\n\nRepare também que a ordem de saída é a ordem de entrada. `append` sempre põe no fim, então a lista guarda a sequência em que as coisas aconteceram."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "`append` sempre põe no fim. Para escolher a posição, use `insert`."
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "inventario = [\"espada\", \"poção\", \"mapa\"]\n\ninventario.insert(1, \"escudo\")\nprint(inventario)\n\ninventario.insert(0, \"amuleto\")\nprint(inventario)"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "['espada', 'escudo', 'poção', 'mapa']\n['amuleto', 'espada', 'escudo', 'poção', 'mapa']"
+    },
+    {
+      "tipo": "dissecacao",
+      "conteudo": "**`insert(1, \"escudo\")`** — dois argumentos, e a ordem importa: **primeiro a posição, depois o item**. Trocar os dois é erro comum e o Python não avisa de forma óbvia.\n\n**\"Na posição 1\" significa \"antes de quem está no 1\".** O escudo ocupou o bolso 1, e a poção — que estava lá — foi empurrada para o 2. O mapa foi para o 3. Ninguém foi substituído; a lista **cresceu**.\n\nÉ a diferença central em relação a `inventario[1] = \"escudo\"`, que **apagaria** a poção. Mesmo número, resultados opostos.\n\n**`insert(0, ...)`** põe no começo de tudo e empurra a lista inteira uma casa para a direita."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "E se a posição não existir? Aqui `insert` se comporta diferente de tudo que você viu:"
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "inventario = [\"espada\", \"poção\"]\n\ninventario.insert(99, \"tocha\")\nprint(inventario)"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "['espada', 'poção', 'tocha']"
+    },
+    {
+      "tipo": "dica",
+      "conteudo": "Nenhum erro. `insert` com posição maior que a lista simplesmente **joga no fim** — vira um `append` disfarçado. E `insert` com número negativo grande demais joga no começo.\n\nIsso é conveniente e perigoso: se você calculou a posição errado, o item entra em algum lugar em silêncio, sem nada acusando o engano."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Para tirar um item, existem três ferramentas. A primeira é `remove`, que trabalha pelo **conteúdo**."
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "inventario = [\"espada\", \"poção\", \"mapa\"]\n\ninventario.remove(\"poção\")\nprint(inventario)"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "['espada', 'mapa']"
+    },
+    {
+      "tipo": "dissecacao",
+      "conteudo": "**`remove(\"poção\")`** recebe o **valor**, não a posição. Você diz *o que* tirar, e o Python procura.\n\nÉ o oposto do colchete, que só entende posição. Lembra do `TypeError: list indices must be integers` da quest passada? `remove` é a resposta para aquela vontade de procurar por conteúdo.\n\n**A lista encolheu.** O mapa, que estava no bolso 2, passou para o bolso 1 — os índices de tudo que vem depois mudam. Isso vira armadilha séria quando você guarda índices em variáveis."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "E se o item aparecer duas vezes?"
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "inventario = [\"poção\", \"espada\", \"poção\", \"mapa\"]\n\ninventario.remove(\"poção\")\nprint(inventario)"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "['espada', 'poção', 'mapa']"
+    },
+    {
+      "tipo": "dica",
+      "conteudo": "`remove` tira **só a primeira ocorrência**, da esquerda para a direita, e para por aí. A segunda poção continua lá.\n\nPara tirar todas, é preciso repetir a operação — e repetir coisas é assunto da quest 4."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "A segunda ferramenta é `pop`, que trabalha pela **posição** — e tem um truque que nenhuma outra tem."
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "inventario = [\"espada\", \"poção\", \"mapa\"]\n\nusado = inventario.pop(1)\nprint(usado)\nprint(inventario)"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "poção\n['espada', 'mapa']"
+    },
+    {
+      "tipo": "dissecacao",
+      "conteudo": "**`pop(1)`** tira o item do bolso 1 — e **devolve** esse item.\n\nEssa é a diferença que faz o `pop` valer a pena. `append`, `insert` e `remove` devolvem `None`; `pop` devolve o que foi removido. Por isso `usado = inventario.pop(1)` funciona, enquanto `x = inventario.append(...)` é erro.\n\nO nome vem da ideia de \"desentupir\": o item sai da lista e vem parar na sua mão. Se você não guardar em variável, ele simplesmente se perde."
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "inventario = [\"espada\", \"poção\", \"mapa\", \"tocha\"]\n\nultimo = inventario.pop()\nprint(ultimo)\nprint(inventario)\n\nprimeiro = inventario.pop(0)\nprint(primeiro)\nprint(inventario)"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "tocha\n['espada', 'poção', 'mapa']\nespada\n['poção', 'mapa']"
+    },
+    {
+      "tipo": "dica",
+      "conteudo": "**`pop()` sem argumento tira o último.** É o padrão, e o uso mais comum — combina com `append` para tratar a lista como uma pilha: põe no fim, tira do fim.\n\n`pop(0)` tira o primeiro e vira uma fila: entra no fim, sai pelo começo."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "A terceira forma de remover não é método nenhum — é um comando da linguagem: `del`."
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "inventario = [\"espada\", \"poção\", \"mapa\"]\n\ndel inventario[0]\nprint(inventario)"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "['poção', 'mapa']"
+    },
+    {
+      "tipo": "dissecacao",
+      "conteudo": "**Sem ponto e sem parênteses.** `del inventario[0]` se lê como uma ordem: \"apague isso\". É a mesma família de `print`... não: `print` é função e leva parênteses. `del` é uma **palavra reservada** da linguagem, como o `=`. Não pertence à lista.\n\n**Não devolve nada.** Nem `None` — nada mesmo. `x = del inventario[0]` nem chega a rodar: dá erro de sintaxe.\n\n**O item é destruído.** Diferente de `pop`, não há como pegá-lo de volta."
+    },
+    {
+      "tipo": "aviso",
+      "conteudo": "`del` apaga sem guardar. Se existe qualquer chance de você precisar do item removido — para mostrar na tela, para somar, para registrar —, use `pop`.\n\nNa prática, `del` aparece pouco em código de lista. Ele existe principalmente porque serve para outras coisas além de listas, que você vê mais para frente."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Escolher entre as três é mais simples do que parece — depende só de duas perguntas: você sabe a posição ou o conteúdo? E precisa do item de volta?"
+    },
+    {
+      "tipo": "tabela",
+      "conteudo": "| | `remove(valor)` | `pop(posição)` | `del lista[pos]` |\n|---|---|---|---|\n| Recebe | o conteúdo | a posição | a posição |\n| Devolve | `None` | **o item removido** | nada |\n| Se não achar | `ValueError` | `IndexError` | `IndexError` |\n| É | método | método | comando |\n| Sem argumento | não existe | tira o último | não existe |"
+    },
+    {
+      "tipo": "dica",
+      "conteudo": "Na dúvida: **`pop` quando você quer o item de volta, `remove` quando você só sabe o conteúdo.** `del` fica para os casos em que nenhum dos dois encaixa — e são poucos."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Todos os erros abaixo saíram de execução real. A última linha do traceback é sempre a que interessa primeiro."
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "inventario = [\"espada\", \"poção\", \"mapa\"]\n\ninventario.remove(\"escudo\")"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "Traceback (most recent call last):\n  File \"inventario.py\", line 3, in <module>\n    inventario.remove(\"escudo\")\nValueError: list.remove(x): x not in list"
+    },
+    {
+      "tipo": "dissecacao",
+      "conteudo": "**`ValueError`** — tipo novo. Não é problema de índice nem de tipo: o **valor** entregue não serve para a operação.\n\n**`list.remove(x): x not in list`** — \"x não está na lista\". Você mandou tirar um escudo que nunca esteve lá.\n\nRepare que `remove` não perdoa nem fica quieto: se o item não existe, o programa para. Isso é bom — melhor quebrar do que seguir com a mochila diferente do que você imagina."
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "mochila = []\n\nmochila.pop()"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "Traceback (most recent call last):\n  File \"inventario.py\", line 3, in <module>\n    mochila.pop()\nIndexError: pop from empty list"
+    },
+    {
+      "tipo": "dissecacao",
+      "conteudo": "**`IndexError: pop from empty list`** — \"pop de lista vazia\".\n\nA lista não tem bolso nenhum, então não existe último item para tirar. É o caso de borda da quest passada cobrando o preço: lista vazia tem tamanho `0` e nenhum índice válido — nem `0`, nem `-1`.\n\nEsse erro é frequente em programa que consome itens até acabar. A defesa é checar `len(lista)` antes de chamar `pop`."
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "inventario = [\"espada\", \"poção\"]\n\ninventario[5] = \"tocha\""
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "Traceback (most recent call last):\n  File \"inventario.py\", line 3, in <module>\n    inventario[5] = \"tocha\"\n    ~~~~~~~~~~^^^\nIndexError: list assignment index out of range"
+    },
+    {
+      "tipo": "dissecacao",
+      "conteudo": "**`list assignment index out of range`** — a palavra nova é **assignment**, atribuição. É o irmão do `IndexError` da quest passada, só que na escrita em vez da leitura.\n\nAqui está a confirmação da dica lá da primeira etapa: **atribuir não cria bolso.** A lista tem 2 itens; o bolso 5 não existe e não vai passar a existir só porque você tentou escrever nele.\n\nQuem quer acrescentar usa `append` ou `insert`. O colchete só substitui o que já está lá."
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "inventario = [\"espada\"]\n\ninventario.append(\"poção\", \"mapa\")"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "Traceback (most recent call last):\n  File \"inventario.py\", line 3, in <module>\n    inventario.append(\"poção\", \"mapa\")\nTypeError: list.append() takes exactly one argument (2 given)"
+    },
+    {
+      "tipo": "dissecacao",
+      "conteudo": "**`takes exactly one argument (2 given)`** — \"recebe exatamente um argumento (2 fornecidos)\".\n\n`append` acrescenta **um** item por vez. Quem quer pôr dois chama duas vezes.\n\nEsse erro é ótimo de ler porque o Python te diz exatamente a conta: quantos ele esperava e quantos você mandou. Sempre que vir esse formato, é questão de contar vírgulas dentro do parêntese."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Tente antes de abrir a solução. São quatro operações diferentes numa lista só — se errar a ordem, a saída não bate."
+    },
+    {
+      "tipo": "pratica",
+      "conteudo": "Crie o arquivo `aventura.py`. Comece com esta lista:\n\n```\ninventario = [\"espada curta\", \"poção de cura\", \"mapa rasgado\", \"corda\", \"tocha\"]\n```\n\nO programa deve imprimir **exatamente** isto:\n\n```\n=== INVENTARIO INICIAL ===\n['espada curta', 'poção de cura', 'mapa rasgado', 'corda', 'tocha']\n\nItem consumido: poção de cura\n=== INVENTARIO FINAL ===\n['amuleto', 'espada curta', 'mapa restaurado', 'corda', 'tocha', 'escudo de madeira']\nTotal de itens: 6\n```\n\nO que aconteceu no dia, **nesta ordem**:\n\n1. O aventureiro achou um `escudo de madeira` — acrescentado no fim.\n2. O mapa foi restaurado — o item da posição 2 virou `mapa restaurado`.\n3. A poção foi bebida — removida **pela posição**, e o nome dela guardado numa variável chamada `usada`.\n4. Um `amuleto` foi encontrado — colocado no **começo** da lista.\n\nRegras: o `6` tem que vir de `len()`, e o nome da poção na linha \"Item consumido\" tem que vir da variável, não digitado."
+    },
+    {
+      "tipo": "solucao",
+      "conteudo": "# Atualiza o inventario depois de um dia de aventura\ninventario = [\"espada curta\", \"poção de cura\", \"mapa rasgado\", \"corda\", \"tocha\"]\n\nprint(\"=== INVENTARIO INICIAL ===\")\nprint(inventario)\nprint()\n\ninventario.append(\"escudo de madeira\")\ninventario[2] = \"mapa restaurado\"\nusada = inventario.pop(1)\ninventario.insert(0, \"amuleto\")\n\nprint(f\"Item consumido: {usada}\")\nprint(\"=== INVENTARIO FINAL ===\")\nprint(inventario)\nprint(f\"Total de itens: {len(inventario)}\")"
+    },
+    {
+      "tipo": "resumo",
+      "conteudo": "| Operação | Sintaxe | Devolve | Efeito |\n|---|---|---|---|\n| Trocar item | `x[2] = \"novo\"` | — | substitui, tamanho igual |\n| Pôr no fim | `x.append(\"a\")` | `None` | lista cresce 1 |\n| Pôr na posição | `x.insert(1, \"a\")` | `None` | empurra o resto |\n| Pôr no começo | `x.insert(0, \"a\")` | `None` | empurra tudo |\n| Tirar por conteúdo | `x.remove(\"a\")` | `None` | só a 1ª ocorrência |\n| Tirar por posição | `x.pop(1)` | **o item** | lista encolhe 1 |\n| Tirar o último | `x.pop()` | **o item** | sem argumento |\n| Apagar | `del x[1]` | nada | item perdido |"
+    },
+    {
+      "tipo": "tabela",
+      "conteudo": "| Erro | Mensagem | Causa |\n|---|---|---|\n| `ValueError` | `list.remove(x): x not in list` | removeu item que não existe |\n| `IndexError` | `pop from empty list` | `pop` em lista vazia |\n| `IndexError` | `list assignment index out of range` | atribuiu em bolso inexistente |\n| `TypeError` | `list.append() takes exactly one argument` | dois itens num `append` só |\n| *nenhum* | — | `x = x.append(...)` transforma a lista em `None` |"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Você já cria, lê e altera listas. Falta uma coisa que parece pequena e não é: **pegar um pedaço** — os três primeiros itens, os dois últimos, do meio para o fim.\n\nÉ a próxima quest, e ela traz a armadilha mais perigosa do módulo inteiro."
+    }
+  ],
+  "prova": [
+    {
+      "pergunta": "O que `inventario.append(\"tocha\")` devolve?",
+      "alternativas": [
+        "a lista com a tocha dentro",
+        "`None`",
+        "a tocha",
+        "o novo tamanho da lista"
+      ],
+      "correta": 1,
+      "explicacao": "`append` mexe na lista existente e devolve `None`. Por isso `x = x.append(...)` destrói a lista — guarda `None` no lugar dela."
+    },
+    {
+      "pergunta": "Sendo `x = [\"a\", \"b\", \"c\"]`, qual é o resultado de `x.insert(1, \"z\")`?",
+      "alternativas": [
+        "`['a', 'z', 'c']`",
+        "`['z', 'a', 'b', 'c']`",
+        "`['a', 'z', 'b', 'c']`",
+        "`['a', 'b', 'z', 'c']`"
+      ],
+      "correta": 2,
+      "explicacao": "`insert` empurra em vez de substituir: o \"z\" ocupa a posição 1 e o \"b\" vai para a 2. A lista cresce de 3 para 4 itens."
+    },
+    {
+      "pergunta": "Qual das operações **devolve** o item que foi removido?",
+      "alternativas": [
+        "`remove`",
+        "`pop`",
+        "`del`",
+        "todas as três"
+      ],
+      "correta": 1,
+      "explicacao": "Só o `pop`. `remove` devolve `None` e `del` não devolve nada — os dois descartam o item sem chance de recuperá-lo."
+    },
+    {
+      "pergunta": "`itens = [\"pá\", \"pá\", \"balde\"]` seguido de `itens.remove(\"pá\")`. Como fica a lista?",
+      "alternativas": [
+        "`['balde']`",
+        "`['pá', 'balde']`",
+        "`['pá', 'pá', 'balde']`",
+        "dá `ValueError`"
+      ],
+      "correta": 1,
+      "explicacao": "`remove` tira apenas a primeira ocorrência, da esquerda para a direita, e para. A segunda \"pá\" continua na lista."
+    },
+    {
+      "pergunta": "`x = [\"a\", \"b\"]` seguido de `x[7] = \"c\"`. O que acontece?",
+      "alternativas": [
+        "a lista vira `['a', 'b', 'c']`",
+        "a lista ganha bolsos vazios até o 7",
+        "`IndexError: list assignment index out of range`",
+        "nada, o Python ignora"
+      ],
+      "correta": 2,
+      "explicacao": "Atribuir por colchete só substitui bolso que já existe — nunca cria. Para acrescentar item novo, use `append` ou `insert`."
+    },
+    {
+      "pergunta": "Qual linha põe `\"elixir\"` no **começo** da lista `x`?",
+      "alternativas": [
+        "`x.append(\"elixir\")`",
+        "`x.insert(0, \"elixir\")`",
+        "`x[0] = \"elixir\"`",
+        "`x.insert(\"elixir\", 0)`"
+      ],
+      "correta": 1,
+      "explicacao": "`insert(0, ...)` põe na posição 0 e empurra o resto. A terceira opção substituiria o primeiro item, e a quarta inverte a ordem dos argumentos — posição vem primeiro."
+    }
+  ],
+  "etapas": [
+    {
+      "titulo": "A mochila que muda",
+      "de": 0,
+      "ate": 6,
+      "gancho": "Ler é fácil. Agora vem mexer."
+    },
+    {
+      "titulo": "Acrescentar no fim",
+      "de": 7,
+      "ate": 14,
+      "gancho": "O método que você mais vai usar na vida."
+    },
+    {
+      "titulo": "Começar do zero",
+      "de": 15,
+      "ate": 18,
+      "gancho": "Por que quase toda lista nasce vazia."
+    },
+    {
+      "titulo": "Enfiar no meio",
+      "de": 19,
+      "ate": 26,
+      "gancho": "Quando o fim da fila não serve."
+    },
+    {
+      "titulo": "Tirar pelo conteúdo",
+      "de": 27,
+      "ate": 34,
+      "gancho": "Quando você sabe o quê, mas não sabe onde."
+    },
+    {
+      "titulo": "Tirar pela posição",
+      "de": 35,
+      "ate": 41,
+      "gancho": "O método que devolve o que tirou."
+    },
+    {
+      "titulo": "O comando del",
+      "de": 42,
+      "ate": 46,
+      "gancho": "A terceira ferramenta, e a mais crua."
+    },
+    {
+      "titulo": "Qual usar",
+      "de": 47,
+      "ate": 49,
+      "gancho": "Três ferramentas, uma pergunta só."
+    },
+    {
+      "titulo": "Quando o feitiço falha",
+      "de": 50,
+      "ate": 56,
+      "gancho": "Dois erros de quem tirou item demais."
+    },
+    {
+      "titulo": "Mais dois tropeços",
+      "de": 57,
+      "ate": 62,
+      "gancho": "Um erro de posição e um de contagem."
+    },
+    {
+      "titulo": "Sua vez",
+      "de": 63,
+      "ate": 65,
+      "gancho": "Um dia inteiro de aventura em oito linhas."
+    },
+    {
+      "titulo": "Pergaminho de bolso",
+      "de": 66,
+      "ate": 68,
+      "gancho": "Tudo desta quest em meia tela."
+    }
+  ]
+}

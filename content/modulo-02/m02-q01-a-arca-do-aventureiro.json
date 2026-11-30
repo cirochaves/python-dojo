@@ -1,0 +1,417 @@
+{
+  "slug": "m02-q01-a-arca-do-aventureiro",
+  "titulo": "A Arca do Aventureiro",
+  "raridade": "comum",
+  "xp": 70,
+  "resumo": "Guardar muitas coisas num nome só — e alcançar qualquer uma pelo número do bolso.",
+  "licao": [
+    {
+      "tipo": "texto",
+      "conteudo": "Até agora cada variável guardou **um** valor. Um nome, uma idade, um preço. Isso funciona enquanto as coisas são poucas e conhecidas de antemão.\n\nMas o aventureiro tem uma mochila. E a mochila tem várias coisas dentro."
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "item1 = \"espada\"\nitem2 = \"poção\"\nitem3 = \"mapa\"\n\nprint(item1)\nprint(item2)\nprint(item3)"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "espada\npoção\nmapa"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Funciona. Mas repare no que você acabou de aceitar:\n\n- Se aparecer um quarto item, você tem que **editar o programa** e criar `item4`.\n- Para contar quantos itens existem, você tem que contar **as variáveis à mão**.\n- Para percorrer todos, você tem que escrever um `print` para cada um.\n\nO programa sabe o nome de cada item, mas não sabe que eles formam **um conjunto**. Para o Python, `item1`, `item2` e `item3` são três coisas sem relação nenhuma entre si — como três gavetas em cômodos diferentes da casa."
+    },
+    {
+      "tipo": "analogia",
+      "conteudo": "Pense numa **mochila com bolsos numerados**.\n\nA variável comum é um bolso solto: cabe uma coisa, e você precisa lembrar onde ele está pendurado.\n\nA lista é a mochila inteira: **um** nome (`inventario`) e, dentro dela, bolsos numerados em ordem — bolso 0, bolso 1, bolso 2. Você guarda a mochila num lugar só, e alcança qualquer bolso dizendo o número dele.\n\nDuas consequências que vêm de graça com a mochila:\n\n- Ela tem uma **ordem**. O bolso 0 vem antes do bolso 1, sempre, e isso não muda sozinho.\n- Ela tem um **tamanho**. Dá para perguntar quantas coisas estão lá dentro sem abrir bolso por bolso."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Em Python essa mochila se chama **lista**. É o primeiro tipo que você vai conhecer capaz de guardar **vários valores dentro de um nome só**."
+    },
+    {
+      "tipo": "previsao",
+      "conteudo": "Antes de rodar: o que você acha que `print(inventario)` mostra na tela, sendo `inventario` uma lista com três textos dentro?",
+      "opcoes": [
+        "espada poção mapa",
+        "['espada', 'poção', 'mapa']",
+        "espada\npoção\nmapa"
+      ],
+      "correta": 1,
+      "comentario": "O `print` de uma lista mostra a lista **do jeito que ela é escrita em Python** — com colchetes, vírgulas e aspas. Não é um erro nem uma formatação feia: é o Python te mostrando a estrutura, não o conteúdo formatado para leitura humana."
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "inventario = [\"espada\", \"poção\", \"mapa\"]\n\nprint(inventario)"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "['espada', 'poção', 'mapa']"
+    },
+    {
+      "tipo": "dissecacao",
+      "conteudo": "**`inventario`** — o nome da variável. Nada de novo: continua sendo uma etiqueta que você escolhe.\n\n**`=`** — o gesto de guardar. Também nada de novo.\n\n**`[`** e **`]`** — os colchetes são o que transforma isso numa lista. Eles são a **mochila**: tudo que estiver entre eles faz parte do mesmo conjunto. Sem os colchetes não existe lista, existe outra coisa.\n\n**`,`** — a vírgula é o **separador de bolsos**. Ela diz onde um item acaba e o próximo começa. Três itens exigem duas vírgulas: elas ficam *entre* os itens, não depois de cada um. (Uma vírgula sobrando no final é permitida em Python e não cria item vazio — você vai ver isso adiante.)\n\n**`\"espada\"`** — as aspas continuam fazendo o de sempre: marcam onde o texto começa e termina. Cada item aqui é um texto independente, com suas próprias aspas.\n\n**A saída `['espada', 'poção', 'mapa']`** — o Python te devolve a lista escrita na notação dele. As aspas viraram simples (`'`) porque é a preferência dele ao exibir texto; não significa que algo mudou. Os colchetes na tela são a prova de que ali existe **uma** lista, e não três textos soltos."
+    },
+    {
+      "tipo": "aviso",
+      "conteudo": "Três símbolos parecidos, três significados completamente diferentes:\n\n- `[ ]` **colchete** — lista.\n- `( )` **parêntese** — chamar uma função, como em `print(...)`.\n- `{ }` **chave** — outra estrutura, que você vê mais para frente.\n\nTrocar um pelo outro não gera um aviso educado: gera erro ou, pior, um comportamento silencioso e errado. Você vai ver os dois casos ainda nesta quest."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Uma lista não exige que tudo lá dentro seja do mesmo tipo. Cada bolso guarda o que quiser:"
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "ficha = [\"Ciro\", 7, 12.5, True]\n\nprint(ficha)\nprint(ficha[0])\nprint(ficha[1])"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "['Ciro', 7, 12.5, True]\nCiro\n7"
+    },
+    {
+      "tipo": "dica",
+      "conteudo": "O Python **permite** misturar tipos, mas isso quase nunca é uma boa ideia. Uma lista costuma representar *várias coisas do mesmo tipo* — vários itens, vários nomes, várias notas. Quando você mistura, cada bolso vira uma surpresa e o código que lida com a lista precisa perguntar \"o que é isso aqui?\" a cada passo.\n\nMisture só quando os bolsos tiverem papéis fixos e conhecidos — e mesmo aí existem estruturas melhores, que você conhece depois."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Listas longas cabem em várias linhas. O Python entende que a lista só terminou quando encontra o colchete de fechamento:"
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "grimorio = [\n    \"bola de fogo\",\n    \"escudo arcano\",\n    \"cura menor\",\n]\n\nprint(grimorio)"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "['bola de fogo', 'escudo arcano', 'cura menor']"
+    },
+    {
+      "tipo": "dica",
+      "conteudo": "Repare na vírgula depois do **último** item (`\"cura menor\",`). Ela é opcional e não cria um quarto bolso vazio. Existe por conveniência: no dia em que você acrescentar mais um feitiço, mexe numa linha só em vez de duas."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Guardar tudo junto só vale a pena se der para tirar de volta. Para alcançar **um** item específico, você escreve o nome da lista seguido do número do bolso entre colchetes."
+    },
+    {
+      "tipo": "previsao",
+      "conteudo": "Sendo `inventario = [\"espada\", \"poção\", \"mapa\"]`, o que `inventario[1]` devolve?",
+      "opcoes": [
+        "espada",
+        "poção",
+        "mapa"
+      ],
+      "correta": 1,
+      "comentario": "A contagem começa em **zero**. Então o bolso 1 é o *segundo* item. É a fonte de erro mais comum de quem está começando — e a razão vem logo abaixo."
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "inventario = [\"espada\", \"poção\", \"mapa\"]\n\nprint(inventario[0])\nprint(inventario[1])\nprint(inventario[2])"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "espada\npoção\nmapa"
+    },
+    {
+      "tipo": "dissecacao",
+      "conteudo": "**`inventario[0]`** — leia da direita para a esquerda: *do `inventario`, pegue o que está na posição 0*.\n\n**O colchete depois de um nome** significa \"pegue de dentro\". É diferente do colchete que **cria** a lista. Mesmo símbolo, papéis opostos, distinguidos pelo que vem antes:\n\n- `[\"espada\"]` — colchete abrindo uma expressão: **cria** uma lista.\n- `inventario[0]` — colchete logo depois de um nome: **acessa** um item.\n\n**O resultado** é o item em si, não uma lista de um item. Por isso a saída é `espada`, sem colchetes e sem aspas — é o mesmo texto que você guardaria numa variável comum. Esse número entre colchetes tem nome: **índice**."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "O índice começa em zero. Não é capricho nem erro histórico mal resolvido: o índice não é *\"qual item\"*, é **\"quantos itens pular a partir do começo\"**.\n\nPara pegar o primeiro, você não pula nenhum — daí `0`. Para pegar o segundo, pula um — daí `1`. A contagem responde a uma pergunta de distância, não de ordem."
+    },
+    {
+      "tipo": "tabela",
+      "conteudo": "| Item | Índice positivo | Índice negativo |\n|---|---|---|\n| `\"espada\"` | `0` | `-3` |\n| `\"poção\"` | `1` | `-2` |\n| `\"mapa\"` | `2` | `-1` |"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "A coluna da direita é o outro jeito de contar: **índice negativo**, que caminha da direita para a esquerda. `-1` é o último item, `-2` o penúltimo, e assim por diante. Aqui não existe `-0`, porque `0` já é o primeiro — a contagem negativa começa em `-1`."
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "inventario = [\"espada\", \"poção\", \"mapa\"]\n\nprint(inventario[-1])\nprint(inventario[-2])"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "mapa\npoção"
+    },
+    {
+      "tipo": "dica",
+      "conteudo": "`lista[-1]` é o jeito idiomático de pegar o último item **sem saber o tamanho da lista**. Funciona igual numa lista de 3 ou de 3000 itens. Guarde esse: você vai usar muito."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Para saber quantos itens existem, use `len()` — abreviação de *length*, comprimento. É uma função pronta, como o `print`, e devolve um número."
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "inventario = [\"espada\", \"poção\", \"mapa\"]\n\nprint(len(inventario))"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "3"
+    },
+    {
+      "tipo": "dissecacao",
+      "conteudo": "**`len(inventario)`** — a lista vai **dentro dos parênteses**, como argumento. Aqui os parênteses são os de chamar função, e não têm nada a ver com os colchetes de acessar item.\n\n**O que volta é um número inteiro**, não texto. Dá para somar, comparar e usar em conta — inclusive dentro de outro colchete, como você vê a seguir.\n\n**`len()` conta itens, não caracteres da lista.** `[\"espada\", \"poção\", \"mapa\"]` tem 3 itens, mesmo que o texto todo tenha dezenas de letras."
+    },
+    {
+      "tipo": "aviso",
+      "conteudo": "**A armadilha central das listas:** `len(inventario)` vale `3`, mas o último índice válido é `2`.\n\nSão três itens ocupando os bolsos 0, 1 e 2. O tamanho conta a partir de **um**; o índice conta a partir de **zero**. Eles nunca coincidem.\n\nA regra prática: **o último índice é sempre `len(lista) - 1`**. Esquecer o `- 1` é a causa mais frequente do erro que aparece na próxima etapa."
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "inventario = [\"espada\", \"poção\", \"mapa\"]\n\nultimo = len(inventario) - 1\nprint(ultimo)\nprint(inventario[ultimo])"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "2\nmapa"
+    },
+    {
+      "tipo": "dica",
+      "conteudo": "Esse exemplo existe para você entender a relação entre tamanho e índice. No dia a dia, escreva `inventario[-1]` — é mais curto, mais claro e não tem como errar o `- 1`."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Itens de lista funcionam dentro de f-strings como qualquer outro valor:"
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "inventario = [\"espada\", \"poção\", \"mapa\"]\n\nprint(f\"Primeiro item: {inventario[0]}\")\nprint(f\"Total de itens: {len(inventario)}\")\nprint(f\"A mochila inteira: {inventario}\")"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "Primeiro item: espada\nTotal de itens: 3\nA mochila inteira: ['espada', 'poção', 'mapa']"
+    },
+    {
+      "tipo": "dica",
+      "conteudo": "Repare na terceira linha: colocar a **lista inteira** numa f-string traz os colchetes e as aspas junto. Serve para conferir o que está lá dentro enquanto você programa, mas não serve para mostrar ao usuário. Formatar lista de forma bonita exige uma ferramenta que você aprende nas próximas quests."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Dois casos que parecem esquisitos e são perfeitamente normais:"
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "mochila = []\nprint(mochila)\nprint(len(mochila))\n\nunico = [\"tocha\"]\nprint(unico)\nprint(len(unico))\nprint(unico[0])"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "[]\n0\n['tocha']\n1\ntocha"
+    },
+    {
+      "tipo": "dissecacao",
+      "conteudo": "**`[]`** — a **lista vazia**. Existe, tem nome, tem tamanho `0`, e nenhum índice válido. Longe de ser inútil: é assim que quase todo inventário começa, para depois receber itens conforme o jogo acontece.\n\n**`[\"tocha\"]`** — a lista de **um** item continua sendo uma lista. Note a diferença entre `unico` (uma lista) e `unico[0]` (o texto `tocha`). Na saída isso fica visível: `['tocha']` com colchetes na primeira, `tocha` limpo na segunda.\n\nNão são a mesma coisa, e confundir as duas gera erros difíceis de enxergar mais para frente."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Todos os erros abaixo foram gerados rodando o código de verdade. Leia sempre a **última linha** do traceback primeiro: é lá que está o tipo do erro e a explicação."
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "inventario = [\"espada\", \"poção\", \"mapa\"]\n\nprint(inventario[3])"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "Traceback (most recent call last):\n  File \"inventario.py\", line 3, in <module>\n    print(inventario[3])\n          ~~~~~~~~~~^^^\nIndexError: list index out of range"
+    },
+    {
+      "tipo": "dissecacao",
+      "conteudo": "**`IndexError`** — o tipo do erro: problema com **índice**.\n\n**`list index out of range`** — \"índice de lista fora do alcance\". Você pediu um bolso que não existe.\n\nA lista tem 3 itens, nos bolsos 0, 1 e 2. Não existe bolso 3. É exatamente a armadilha do `len` que você viu na etapa anterior: quem escreve `inventario[3]` está pensando \"o terceiro item\", mas o terceiro item é `inventario[2]`.\n\n**`~~~~~~~~~~^^^`** — os símbolos apontam para o pedaço exato da linha que quebrou. Aparecem no Python 3.11 e versões mais novas; em versões antigas o traceback vem sem eles."
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "inventario = [\"espada\", \"poção\", \"mapa\"]\n\nprint(inventario[\"espada\"])"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "Traceback (most recent call last):\n  File \"inventario.py\", line 3, in <module>\n    print(inventario[\"espada\"])\n          ~~~~~~~~~~^^^^^^^^^^\nTypeError: list indices must be integers or slices, not str"
+    },
+    {
+      "tipo": "dissecacao",
+      "conteudo": "**`TypeError`** — o tipo do erro: você usou um **tipo** onde ele não cabe.\n\n**`list indices must be integers or slices, not str`** — \"índices de lista devem ser inteiros ou fatias, não texto\".\n\nO erro de raciocínio: achar que dá para procurar pelo **conteúdo** (`\"espada\"`). Não dá. O colchete de uma lista só entende **posição**. Procurar por conteúdo é outra operação, com outra sintaxe — assunto de uma quest futura.\n\n(*Slice* — \"fatia\" — é a forma de pegar um pedaço da lista de uma vez. Você vê isso adiante.)"
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "inventario = [\"espada\", \"poção\", \"mapa\"]\n\nprint(inventario(0))"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "Traceback (most recent call last):\n  File \"inventario.py\", line 3, in <module>\n    print(inventario(0))\n          ^^^^^^^^^^^^^\nTypeError: 'list' object is not callable"
+    },
+    {
+      "tipo": "dissecacao",
+      "conteudo": "**`'list' object is not callable`** — \"objeto do tipo lista não é chamável\".\n\n**Chamar** é o que os parênteses fazem: mandam uma função executar. `print(...)` funciona porque `print` é função. `inventario(...)` não funciona porque `inventario` é uma lista — não há o que executar.\n\nO erro de digitação foi trocar `[` por `(`. É o aviso lá do começo da quest cobrando seu preço."
+    },
+    {
+      "tipo": "aviso",
+      "conteudo": "Este último **não dá erro** — e por isso é o mais perigoso dos quatro:\n\n```\ninventario = [\"espada\" \"poção\", \"mapa\"]\nprint(inventario)\nprint(len(inventario))\n```\n\nSaída:\n\n```\n['espadapoção', 'mapa']\n2\n```\n\nFaltou a vírgula entre `\"espada\"` e `\"poção\"`. Em vez de reclamar, o Python **colou os dois textos** e criou uma lista de **2** itens. O programa continua rodando, sem nenhum aviso, com a mochila errada.\n\nQuando a contagem de itens da sua lista vier diferente do esperado, procure vírgula faltando antes de procurar qualquer outra coisa."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Tente antes de abrir a solução. Errar aqui custa nada e ensina mais do que ler o gabarito."
+    },
+    {
+      "tipo": "pratica",
+      "conteudo": "Crie o arquivo `inventario.py` e escreva um programa que imprima **exatamente** isto:\n\n```\n=== INVENTARIO ===\nTotal de itens: 5\nPrimeiro item: espada curta\nUltimo item: tocha\n\nLista completa: ['espada curta', 'poção de cura', 'mapa rasgado', 'corda', 'tocha']\n```\n\nRegras:\n\n- Crie **uma** lista chamada `inventario` com estes cinco itens, nesta ordem: `espada curta`, `poção de cura`, `mapa rasgado`, `corda`, `tocha`.\n- O número `5` tem que vir de `len()`, não digitado à mão.\n- O primeiro item tem que vir por índice, não copiado como texto.\n- O último item tem que vir por índice **negativo**.\n- A linha em branco sai de um `print()` vazio.\n- Comece o arquivo com um comentário dizendo o que o programa faz."
+    },
+    {
+      "tipo": "solucao",
+      "conteudo": "# Mostra o inventario inicial do aventureiro\ninventario = [\"espada curta\", \"poção de cura\", \"mapa rasgado\", \"corda\", \"tocha\"]\n\nprint(\"=== INVENTARIO ===\")\nprint(f\"Total de itens: {len(inventario)}\")\nprint(f\"Primeiro item: {inventario[0]}\")\nprint(f\"Ultimo item: {inventario[-1]}\")\nprint()\nprint(f\"Lista completa: {inventario}\")"
+    },
+    {
+      "tipo": "resumo",
+      "conteudo": "| Operação | Sintaxe | Resultado |\n|---|---|---|\n| Criar lista | `x = [\"a\", \"b\"]` | uma lista com 2 itens |\n| Criar lista vazia | `x = []` | lista de tamanho 0 |\n| Primeiro item | `x[0]` | o item, sem colchetes |\n| Segundo item | `x[1]` | índice começa em 0 |\n| Último item | `x[-1]` | conta de trás para frente |\n| Penúltimo item | `x[-2]` | — |\n| Quantos itens | `len(x)` | um número inteiro |\n| Último índice válido | `len(x) - 1` | tamanho menos um |\n| Item na f-string | `f\"{x[0]}\"` | o item |\n| Lista na f-string | `f\"{x}\"` | com colchetes e aspas |"
+    },
+    {
+      "tipo": "tabela",
+      "conteudo": "| Erro | Mensagem | Causa |\n|---|---|---|\n| `IndexError` | `list index out of range` | pediu bolso que não existe |\n| `TypeError` | `list indices must be integers or slices, not str` | usou texto como índice |\n| `TypeError` | `'list' object is not callable` | usou `( )` no lugar de `[ ]` |\n| *nenhum* | — | vírgula faltando: dois textos viram um |"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Você já sabe **criar** uma lista e **ler** o que está dentro dela. O que ainda não sabe: **mudar** a mochila depois de criada — colocar item novo, tirar item usado, trocar um pelo outro.\n\nÉ a próxima quest."
+    }
+  ],
+  "prova": [
+    {
+      "pergunta": "O que `print([\"a\", \"b\", \"c\"])` mostra na tela?",
+      "alternativas": [
+        "a b c",
+        "['a', 'b', 'c']",
+        "abc",
+        "a\nb\nc"
+      ],
+      "correta": 1,
+      "explicacao": "O `print` de uma lista mostra a estrutura do jeito que o Python a escreve: colchetes, vírgulas e aspas. Não é formatação para leitura humana."
+    },
+    {
+      "pergunta": "Sendo `cores = [\"azul\", \"verde\", \"roxo\"]`, o que `cores[1]` devolve?",
+      "alternativas": [
+        "azul",
+        "verde",
+        "roxo",
+        "erro"
+      ],
+      "correta": 1,
+      "explicacao": "O índice começa em zero, então o bolso 1 é o segundo item. O índice responde \"quantos pular a partir do começo\", não \"qual item na ordem\"."
+    },
+    {
+      "pergunta": "Uma lista tem 4 itens. Qual é o maior índice positivo válido?",
+      "alternativas": [
+        "3",
+        "4",
+        "5",
+        "depende dos itens"
+      ],
+      "correta": 0,
+      "explicacao": "O tamanho conta a partir de 1 e o índice a partir de 0. O último índice é sempre `len(lista) - 1` — aqui, 4 - 1 = 3."
+    },
+    {
+      "pergunta": "Qual expressão pega o último item de qualquer lista, sem precisar saber o tamanho dela?",
+      "alternativas": [
+        "`lista[0]`",
+        "`lista[1]`",
+        "`lista[-1]`",
+        "`len(lista)`"
+      ],
+      "correta": 2,
+      "explicacao": "O índice negativo conta de trás para frente, e `-1` é sempre o último. Funciona igual numa lista de 3 ou de 3000 itens. Já `len(lista)` devolve o tamanho, não um item."
+    },
+    {
+      "pergunta": "O que acontece ao rodar `itens = [\"pá\", \"picareta\"]` seguido de `print(itens[2])`?",
+      "alternativas": [
+        "mostra `picareta`",
+        "mostra uma linha em branco",
+        "`IndexError: list index out of range`",
+        "`TypeError: list indices must be integers or slices, not str`"
+      ],
+      "correta": 2,
+      "explicacao": "A lista tem 2 itens, nos bolsos 0 e 1. O bolso 2 não existe, e o Python avisa com IndexError — \"índice fora do alcance\"."
+    },
+    {
+      "pergunta": "`equipe = [\"Ana\" \"Bia\", \"Caio\"]` — o que `len(equipe)` devolve?",
+      "alternativas": [
+        "3",
+        "2",
+        "1",
+        "erro de sintaxe"
+      ],
+      "correta": 1,
+      "explicacao": "Faltou a vírgula entre \"Ana\" e \"Bia\". O Python não reclama: cola os dois textos num só, e a lista fica com 2 itens — `['AnaBia', 'Caio']`. É um bug silencioso, e por isso o mais perigoso."
+    }
+  ],
+  "etapas": [
+    {
+      "titulo": "Uma variável, uma coisa só",
+      "de": 0,
+      "ate": 5,
+      "gancho": "O limite que você ainda não tinha esbarrado."
+    },
+    {
+      "titulo": "Criando a lista",
+      "de": 6,
+      "ate": 10,
+      "gancho": "Colchetes, vírgulas, e o que o print mostra."
+    },
+    {
+      "titulo": "O que cabe dentro",
+      "de": 11,
+      "ate": 18,
+      "gancho": "Tipos misturados e listas que ocupam várias linhas."
+    },
+    {
+      "titulo": "Bolsos numerados",
+      "de": 19,
+      "ate": 23,
+      "gancho": "Por que o primeiro item é o número zero."
+    },
+    {
+      "titulo": "Contando de trás para frente",
+      "de": 24,
+      "ate": 29,
+      "gancho": "O índice negativo, e o atalho para o último item."
+    },
+    {
+      "titulo": "O tamanho da mochila",
+      "de": 30,
+      "ate": 34,
+      "gancho": "A armadilha do 3 que termina em 2."
+    },
+    {
+      "titulo": "Tamanho, índice e f-strings",
+      "de": 35,
+      "ate": 41,
+      "gancho": "Juntar as duas contagens e mostrar na tela."
+    },
+    {
+      "titulo": "Casos de borda",
+      "de": 42,
+      "ate": 45,
+      "gancho": "Zero itens, um item — e a lista que não é lista."
+    },
+    {
+      "titulo": "Dois erros de índice",
+      "de": 46,
+      "ate": 52,
+      "gancho": "O bolso que não existe e o índice de texto."
+    },
+    {
+      "titulo": "O símbolo errado",
+      "de": 53,
+      "ate": 56,
+      "gancho": "Parêntese no lugar de colchete — e o bug que não avisa."
+    },
+    {
+      "titulo": "Sua vez",
+      "de": 57,
+      "ate": 59,
+      "gancho": "Monte o inventário do seu aventureiro."
+    },
+    {
+      "titulo": "Pergaminho de bolso",
+      "de": 60,
+      "ate": 62,
+      "gancho": "Tudo desta quest em meia tela."
+    }
+  ]
+}
