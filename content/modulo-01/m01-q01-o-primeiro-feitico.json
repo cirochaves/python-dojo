@@ -1,0 +1,394 @@
+{
+  "slug": "m01-q01-o-primeiro-feitico",
+  "titulo": "O Primeiro Feitiço",
+  "raridade": "comum",
+  "xp": 60,
+  "resumo": "Fazer o computador falar — e entender cada peça do que aconteceu.",
+  "licao": [
+    {
+      "tipo": "texto",
+      "conteudo": "Antes da primeira linha de código, uma ideia que economiza meses de confusão: **o computador não entende nada e não adivinha nada**. Ele executa ordens exatas, uma de cada vez, de cima para baixo, na ordem em que você escreveu. Nunca pula, nunca reordena, nunca completa o que faltou."
+    },
+    {
+      "tipo": "analogia",
+      "conteudo": "Pense numa receita lida por alguém extremamente obediente e completamente literal. Se está escrito \"bata as claras\", a pessoa bate. Se você esqueceu de escrever \"separe as claras das gemas\", ela bate o ovo inteiro — e não te avisa. Programar é escrever a receita com esse nível de cuidado. Quando o programa faz algo esquisito, quase nunca é o computador errando: é a receita dizendo exatamente aquilo."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Toda a Parte 1 desta lição gira em torno de uma única ordem, a mais usada do mundo Python: fazer algo aparecer na tela."
+    },
+    {
+      "tipo": "previsao",
+      "conteudo": "Antes de rodar: o que você acha que `print(\"Ola, Dojo!\")` mostra na tela?",
+      "opcoes": [
+        "Ola, Dojo!",
+        "\"Ola, Dojo!\"",
+        "print(Ola, Dojo!)"
+      ],
+      "correta": 0,
+      "comentario": "As aspas são delimitadores: dizem onde o texto começa e acaba, e não aparecem na saída."
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "print(\"Ola, Dojo!\")"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "Ola, Dojo!"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "São 18 caracteres e quatro conceitos distintos escondidos. Vamos abrir peça por peça."
+    },
+    {
+      "tipo": "dissecacao",
+      "conteudo": "**`print`** — o nome da ordem. Em Python isso se chama **função**: um bloco de trabalho já pronto, guardado sob um nome. Você não escreveu o `print`; ele veio com a linguagem. Escrever o nome sozinho apenas *menciona* a função, como falar o nome de uma ferramenta sem pegá-la.\n\n**`(`  `)`** — os parênteses são o gesto de **chamar**. É aqui que a ordem sai do papel e é executada. Sem eles, nada acontece.\n\n**`\"Ola, Dojo!\"`** — o que você está entregando para a função trabalhar. Isso se chama **argumento**: a matéria-prima que a função recebe.\n\n**`\"`  `\"`** — as aspas marcam onde o texto começa e termina. Elas são a placa dizendo \"daqui até ali é texto literal, não tente interpretar\". Não fazem parte do texto e por isso não aparecem na tela."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Prova de que as aspas são placa e não conteúdo: repare que a saída foi `Ola, Dojo!` e não `\"Ola, Dojo!\"`. As aspas cumpriram a função de delimitar e sumiram."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Texto entre aspas tem nome próprio em programação: **string**. É o tipo de dado que representa uma sequência de caracteres. Você vai ver essa palavra o resto da vida."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Python aceita aspas duplas e simples, com uma regra: o par tem que combinar."
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "print(\"aspas duplas\")\nprint('aspas simples')"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "aspas duplas\naspas simples"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Ter duas opções não é enfeite — resolve um problema real. Quando o próprio texto contém uma aspa, você usa a outra por fora:"
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "print(\"O mestre disse: 'comece'\")\nprint('Ela e a melhor do \"dojo\"')"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "O mestre disse: 'comece'\nEla e a melhor do \"dojo\""
+    },
+    {
+      "tipo": "aviso",
+      "conteudo": "Isto quebra: `print(\"comece')`. Python vê a aspa dupla, entende \"começou um texto\", e sai procurando a próxima aspa **dupla** para fechar. A aspa simples não serve. Ele chega ao fim da linha ainda procurando, e desiste com erro."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "**Parte 2: a ordem de execução.** Cada linha roda depois que a anterior terminou. Isso parece óbvio até o dia em que você espera algo aparecer antes do que aparece."
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "print(\"Primeira\")\nprint(\"Segunda\")\nprint(\"Terceira\")"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "Primeira\nSegunda\nTerceira"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Cada `print` também cria uma quebra de linha ao terminar. Por isso cada texto aparece embaixo do anterior, e não emendado."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Dá para mandar vários valores num único `print`, separados por vírgula. Ele junta tudo com um espaço no meio:"
+    },
+    {
+      "tipo": "previsao",
+      "conteudo": "E este: `print(\"Dojo\", \"Jala\", \"University\")` — como as palavras aparecem?",
+      "opcoes": [
+        "DojoJalaUniversity",
+        "Dojo Jala University",
+        "uma por linha"
+      ],
+      "correta": 1,
+      "comentario": "A vírgula manda vários valores para o mesmo print, que os junta com um espaço entre cada um."
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "print(\"Dojo\", \"Jala\", \"University\")"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "Dojo Jala University"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "E `print()` vazio, sem nada dentro, imprime só a linha em branco — útil para separar blocos de saída:"
+    },
+    {
+      "tipo": "previsao",
+      "conteudo": "Quantas linhas aparecem ao rodar `print(\"Bloco A\")`, `print()` e `print(\"Bloco B\")` em sequência?",
+      "opcoes": [
+        "2 linhas",
+        "3 linhas, uma delas em branco",
+        "1 linha só"
+      ],
+      "correta": 1,
+      "comentario": "O print vazio não imprime nada, mas ainda assim quebra a linha — por isso vira uma linha em branco no meio."
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "print(\"Bloco A\")\nprint()\nprint(\"Bloco B\")"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "Bloco A\n\nBloco B"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "**Parte 3: comentários.** O caractere `#` diz a Python \"ignore daqui até o fim desta linha\". O texto continua no arquivo, mas não é executado."
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "# Este programa saúda o aluno\nprint(\"Ola, Dojo!\")  # o comentario pode vir depois do codigo\n# print(\"esta linha nao roda\")"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "Ola, Dojo!"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Repare no terceiro caso: comentar uma linha de código é a forma mais rápida de desligá-la temporariamente sem apagar. Isso se chama \"comentar\" e você vai usar toda hora para descobrir qual linha está causando problema."
+    },
+    {
+      "tipo": "dica",
+      "conteudo": "Comentário bom explica **por quê**, não **o quê**. `# imprime o nome` é ruído — a linha já diz isso. `# o cliente pediu o nome em maiúsculas no relatório` é ouro para quem ler daqui a seis meses (provavelmente você)."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "**Parte 4: rodar de verdade.** Um programa Python é um arquivo de texto comum com extensão `.py`. Não tem mágica: você escreve num editor, salva, e manda o Python executar."
+    },
+    {
+      "tipo": "tabela",
+      "conteudo": "| Passo | Comando / ação |\n|---|---|\n| 1. Criar a pasta | `mkdir dojo-python` |\n| 2. Entrar nela | `cd dojo-python` |\n| 3. Criar o arquivo | abrir o editor e salvar como `feitico.py` |\n| 4. Rodar | `python3 feitico.py` |"
+    },
+    {
+      "tipo": "aviso",
+      "conteudo": "Se o terminal responder `python3: command not found`, o Python não está instalado ou não está no caminho do sistema. No Windows o comando costuma ser `python` em vez de `python3`. Teste `python3 --version` — se aparecer algo como `Python 3.12.1`, está tudo certo."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "**Parte 5: os erros que você vai cometer hoje.** Não são hipóteses — são os três que praticamente todo iniciante encontra na primeira hora."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "**Erro 1: esquecer de fechar o parêntese.**"
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "print(\"Dojo\""
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "  File \"feitico.py\", line 1\n    print(\"Dojo\"\n         ^\nSyntaxError: '(' was never closed"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "A mensagem é literal: um parêntese nunca foi fechado. `SyntaxError` significa que a frase está malformada — Python nem chegou a executar nada."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "**Erro 2: errar o nome da função.**"
+    },
+    {
+      "tipo": "previsao",
+      "conteudo": "Você digitou `pirnt(\"Dojo\")` por engano. Qual erro Python dá?",
+      "opcoes": [
+        "SyntaxError",
+        "NameError",
+        "Nenhum, ele corrige sozinho"
+      ],
+      "correta": 1,
+      "comentario": "A frase está bem construída — parênteses e aspas corretos. Python só não conhece o nome `pirnt`."
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "pirnt(\"Dojo\")"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "Traceback (most recent call last):\n  File \"feitico.py\", line 1, in <module>\n    pirnt(\"Dojo\")\n    ^^^^^\nNameError: name 'pirnt' is not defined. Did you mean: 'print'?"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "A frase está bem construída — parênteses ok, aspas ok. Python só não conhece nada chamado `pirnt`. Isso é `NameError`: nome que não existe. Note que a mensagem repete a linha e aponta com `^^^^^` exatamente o trecho culpado. E repare no presente do Python moderno: ele chega a sugerir o que você provavelmente quis escrever (*Did you mean: 'print'?*). Nem todo erro traz sugestão, mas quando traz, ela costuma estar certa."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "**Erro 3: esquecer as aspas.**"
+    },
+    {
+      "tipo": "previsao",
+      "conteudo": "E `print(Dojo)`, sem aspas? Lembre do que as aspas significam.",
+      "opcoes": [
+        "Imprime Dojo normalmente",
+        "NameError, porque vira nome de variável",
+        "SyntaxError"
+      ],
+      "correta": 1,
+      "comentario": "Sem aspas Python não vê texto: vê um nome e procura o valor guardado nele. Como não existe, NameError."
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "print(Dojo)"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "Traceback (most recent call last):\n  File \"feitico.py\", line 1, in <module>\n    print(Dojo)\n          ^^^^\nNameError: name 'Dojo' is not defined"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Sem aspas, Python não vê texto — vê um **nome** e sai procurando algo guardado sob ele. Como não existe, `NameError` de novo. Guarde este par: com aspas é texto literal; sem aspas é nome de algo que precisa existir."
+    },
+    {
+      "tipo": "dica",
+      "conteudo": "Erro não é bronca, é diagnóstico. A última linha diz o tipo e o motivo; a linha com `^` aponta o lugar. Ler isso com calma resolve mais rápido que qualquer busca no Google."
+    },
+    {
+      "tipo": "pratica",
+      "conteudo": "Sua vez. Crie `cartao.py` e escreva um programa que imprima exatamente isto:\n\n```\n=== CARTAO DO APRENDIZ ===\nNome: Ciro\nGuilda: Jala University\n\nQue comece o treino.\n```\n\nRegras: use pelo menos um `print()` vazio para a linha em branco, e inclua um comentário no topo dizendo o que o programa faz. Tente antes de abrir a solução."
+    },
+    {
+      "tipo": "solucao",
+      "conteudo": "# Exibe o cartao de identificacao do aprendiz\nprint(\"=== CARTAO DO APRENDIZ ===\")\nprint(\"Nome: Ciro\")\nprint(\"Guilda: Jala University\")\nprint()\nprint(\"Que comece o treino.\")"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "=== CARTAO DO APRENDIZ ===\nNome: Ciro\nGuilda: Jala University\n\nQue comece o treino."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Outra solução igualmente válida usa vírgulas: `print(\"Nome:\", \"Ciro\")` produz o mesmo resultado. Em programação quase sempre há mais de um caminho certo — o que importa é que a saída esteja exata e o código seja legível."
+    },
+    {
+      "tipo": "resumo",
+      "conteudo": "| Conceito | O que é |\n|---|---|\n| `print(...)` | função que escreve na tela |\n| função | bloco de trabalho pronto, guardado sob um nome |\n| `( )` | o gesto de chamar/executar a função |\n| argumento | o que você entrega para a função dentro dos parênteses |\n| string | texto entre aspas, simples ou duplas |\n| `#` | comentário: Python ignora até o fim da linha |\n| `print()` | linha em branco |\n| `print(a, b)` | junta os valores com espaço |\n| `SyntaxError` | a frase está malformada |\n| `NameError` | você usou um nome que não existe |"
+    }
+  ],
+  "prova": [
+    {
+      "pergunta": "O que aparece na tela ao rodar `print(\"42\")`?",
+      "alternativas": [
+        "42",
+        "\"42\"",
+        "print(42)",
+        "Nada"
+      ],
+      "correta": 0,
+      "explicacao": "As aspas delimitam o texto mas não fazem parte dele — cumprem o papel de placa e desaparecem na saída."
+    },
+    {
+      "pergunta": "Qual destas linhas dá SyntaxError?",
+      "alternativas": [
+        "print('Dojo')",
+        "print(\"Dojo\")",
+        "print(\"Dojo')",
+        "print()"
+      ],
+      "correta": 2,
+      "explicacao": "Abriu com aspa dupla e tentou fechar com simples. Python continua procurando a aspa dupla que fecha e chega ao fim da linha sem encontrar."
+    },
+    {
+      "pergunta": "Quantas linhas este código imprime?\n\nprint(\"A\")\n# print(\"B\")\nprint()\nprint(\"C\")",
+      "alternativas": [
+        "2",
+        "3 (sendo uma em branco)",
+        "4",
+        "Nenhuma, dá erro"
+      ],
+      "correta": 1,
+      "explicacao": "A linha do B está comentada e não roda. Sobram A, uma linha em branco do print() vazio, e C."
+    },
+    {
+      "pergunta": "Por que `print(Dojo)` dá NameError e `print(\"Dojo\")` funciona?",
+      "alternativas": [
+        "Porque print só aceita texto com aspas por regra de sintaxe",
+        "Sem aspas, Python entende Dojo como o nome de algo guardado — e nada com esse nome existe",
+        "Porque Dojo começa com letra maiúscula",
+        "Não há diferença, os dois funcionam"
+      ],
+      "correta": 1,
+      "explicacao": "As aspas são o que separa 'texto literal' de 'nome de alguma coisa'. Sem elas, Python procura um valor guardado sob aquele nome e não acha."
+    },
+    {
+      "pergunta": "Qual a saída de `print(\"Dojo\", \"Jala\")`?",
+      "alternativas": [
+        "DojoJala",
+        "Dojo Jala",
+        "Dojo\nJala",
+        "(\"Dojo\", \"Jala\")"
+      ],
+      "correta": 1,
+      "explicacao": "A vírgula manda vários argumentos para o mesmo print, que os junta separados por um espaço. Para quebrar linha seriam dois prints."
+    },
+    {
+      "pergunta": "Você escreveu `pirnt(\"oi\")`. Qual erro aparece e por quê?",
+      "alternativas": [
+        "SyntaxError — a frase está mal formada",
+        "NameError — não existe nada chamado pirnt",
+        "TypeError — o argumento está errado",
+        "Nenhum, Python corrige a digitação"
+      ],
+      "correta": 1,
+      "explicacao": "A estrutura da frase está perfeita: parênteses e aspas corretos. O problema é só o nome, que Python não conhece. Erro de digitação em nome quase sempre vira NameError."
+    }
+  ],
+  "etapas": [
+    {
+      "titulo": "A ordem mais simples",
+      "de": 0,
+      "ate": 8,
+      "gancho": "Uma ordem, quatro conceitos escondidos."
+    },
+    {
+      "titulo": "Aspas: a placa do texto",
+      "de": 9,
+      "ate": 16,
+      "gancho": "Por que existem dois tipos de aspas?"
+    },
+    {
+      "titulo": "Uma linha por vez",
+      "de": 17,
+      "ate": 28,
+      "gancho": "A ordem em que as coisas aparecem."
+    },
+    {
+      "titulo": "Falando com humanos",
+      "de": 29,
+      "ate": 33,
+      "gancho": "Comentários: o que Python ignora de propósito."
+    },
+    {
+      "titulo": "Rodar de verdade",
+      "de": 34,
+      "ate": 36,
+      "gancho": "Do editor para o terminal, em quatro passos."
+    },
+    {
+      "titulo": "Quando o parêntese some",
+      "de": 37,
+      "ate": 46,
+      "gancho": "Os dois primeiros erros — e como lê-los."
+    },
+    {
+      "titulo": "Com aspas ou sem aspas",
+      "de": 47,
+      "ate": 52,
+      "gancho": "O par que resolve metade das dúvidas."
+    },
+    {
+      "titulo": "Sua vez",
+      "de": 53,
+      "ate": 57,
+      "gancho": "Escreva o seu primeiro programa do zero."
+    }
+  ]
+}

@@ -1,0 +1,369 @@
+{
+  "slug": "m01-q02-nomes-de-poder",
+  "titulo": "Nomes de Poder",
+  "raridade": "comum",
+  "xp": 60,
+  "resumo": "Guardar valores em variáveis — e entender o que o sinal de igual realmente faz.",
+  "licao": [
+    {
+      "tipo": "texto",
+      "conteudo": "Até agora seus programas eram mudos: diziam sempre a mesma coisa. Para um programa fazer algo útil, ele precisa **guardar** informação e usá-la depois. É para isso que existem as variáveis."
+    },
+    {
+      "tipo": "analogia",
+      "conteudo": "Esqueça a imagem de \"caixinha que guarda um valor\" — ela vai te atrapalhar mais adiante. Pense numa **etiqueta adesiva com um nome, colada num objeto**. O valor está na memória; a variável é a etiqueta que aponta para ele. Colar a etiqueta em outro objeto não muda o objeto antigo — só muda para onde a etiqueta aponta. Guarde essa imagem: ela explica coisas que a metáfora da caixinha não explica."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Criar uma variável é colar a etiqueta pela primeira vez:"
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "aluno = \"Ciro\"\nprint(aluno)"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "Ciro"
+    },
+    {
+      "tipo": "dissecacao",
+      "conteudo": "**`aluno`** — o nome da etiqueta. Quem escolhe é você.\n\n**`=`** — o sinal de **atribuição**. Não significa \"é igual a\". Significa: *pegue o valor da direita e cole esta etiqueta nele*. Sempre leia da **direita para a esquerda**.\n\n**`\"Ciro\"`** — o valor que vai ficar na memória.\n\nNa segunda linha, `aluno` aparece **sem aspas**. Com aspas seria o texto literal \"aluno\"; sem aspas, Python vai atrás do que está guardado sob esse nome."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Esse é exatamente o par que você viu na quest anterior, agora do outro lado. Compare:"
+    },
+    {
+      "conteudo": "Antes de rodar: `nome = \"Ana\"` e depois `print(\"nome\")` com aspas. O que sai?",
+      "opcoes": [
+        "Ana",
+        "nome",
+        "erro"
+      ],
+      "correta": 1,
+      "comentario": "Com aspas e texto literal. Sem aspas, Python busca o valor guardado sob aquele nome.",
+      "tipo": "previsao"
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "nome = \"Ana\"\nprint(\"nome\")\nprint(nome)"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "nome\nAna"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Primeiro imprimiu o texto literal; depois, o valor guardado. Confundir os dois é uma das causas mais comuns de \"por que apareceu isso na tela?\"."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "**Parte 2: reatribuição.** A etiqueta pode ser colada em outro valor a qualquer momento. Ela sempre aponta para o mais recente."
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "xp = 100\nprint(xp)\nxp = 250\nprint(xp)"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "100\n250"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Agora um caso que confunde quase todo iniciante, porque parece matemática impossível:"
+    },
+    {
+      "conteudo": "`xp = 100` e depois `xp = xp + 50`. Isso da erro, por ser impossivel em matematica?",
+      "opcoes": [
+        "Sim, da erro",
+        "Nao: vira 150",
+        "Nao: vira 100"
+      ],
+      "correta": 1,
+      "comentario": "Nao e uma equacao. Python calcula a direita primeiro (100+50) e so depois recola a etiqueta.",
+      "tipo": "previsao"
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "xp = 100\nxp = xp + 50\nprint(xp)"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "150"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Em matemática, `xp = xp + 50` não teria solução. Em programação não é uma equação, é uma ordem em duas etapas: **primeiro** Python calcula o lado direito usando o valor atual (100 + 50 = 150), **depois** cola a etiqueta `xp` no resultado. O valor antigo é descartado."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Como somar ao próprio valor é comum, existe um atalho:"
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "xp = 100\nxp += 50\nprint(xp)\nxp -= 30\nprint(xp)\nxp *= 2\nprint(xp)"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "150\n120\n240"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "`xp += 50` é exatamente o mesmo que `xp = xp + 50`, só mais curto. Vale para `-=`, `*=` e `/=` também."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "**Parte 3: as regras dos nomes.** Existem duas camadas — o que Python **exige** e o que a comunidade **combinou**. Misturar as duas gera confusão, então vamos separar."
+    },
+    {
+      "tipo": "tabela",
+      "conteudo": "| Regra obrigatória | Exemplo válido | Exemplo inválido |\n|---|---|---|\n| Só letras, números e `_` | `xp_total` | `xp-total` |\n| Não começa com número | `fase2` | `2fase` |\n| Sem espaços | `nome_aluno` | `nome aluno` |\n| Maiúscula ≠ minúscula | `xp` e `XP` são duas variáveis diferentes | — |\n| Não pode ser palavra reservada | `total` | `class`, `for`, `if` |"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Palavras reservadas são as que a própria linguagem usa: `if`, `for`, `while`, `class`, `def`, `import`, `True`, `False`, `None` e outras. Você não precisa decorar — se um nome der erro estranho, provavelmente é uma delas."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "A segunda camada é o **guia de estilo oficial**, chamado PEP 8. Ele não é obrigatório para o programa rodar, mas é o que praticamente todo código Python profissional segue. A regra para variáveis: minúsculas, palavras separadas por underscore."
+    },
+    {
+      "tipo": "tabela",
+      "conteudo": "| Estilo | Exemplo | Uso em Python |\n|---|---|---|\n| snake_case | `xp_total` | ✅ variáveis e funções |\n| camelCase | `xpTotal` | ❌ comum em Java/JavaScript |\n| PascalCase | `XpTotal` | usado só para nomes de classes |\n| MAIÚSCULAS | `XP_MAXIMO` | valores fixos que nunca mudam |"
+    },
+    {
+      "tipo": "dica",
+      "conteudo": "Nome de variável é documentação gratuita. `n = 7` não diz nada; `tentativas_restantes = 7` dispensa comentário. Nome curto demais economiza segundos hoje e custa minutos toda vez que você reler."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "**Parte 4: vários valores num print.** Já vimos que a vírgula junta com espaço. Isso funciona misturando texto e variáveis, de qualquer tipo:"
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "nome = \"Ana\"\nnivel = 3\nprint(\"Aluna:\", nome, \"| Nivel:\", nivel)"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "Aluna: Ana | Nivel: 3"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Repare que não foi preciso converter o número `3` para texto. A vírgula do `print` aceita tipos misturados sem reclamar. (Já o `+` não aceita — você vai ver o porquê na próxima quest.)"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "**Parte 5: os erros que esperam por você.**"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "**Erro 1: usar antes de criar.**"
+    },
+    {
+      "conteudo": "`print(pontos)` na linha 1 e `pontos = 10` na linha 2. Funciona?",
+      "opcoes": [
+        "Sim, Python le o arquivo todo antes",
+        "Nao: NameError na linha 1"
+      ],
+      "correta": 1,
+      "comentario": "Python executa de cima para baixo e nao olha o futuro. Na linha 1 o nome ainda nao existe.",
+      "tipo": "previsao"
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "print(pontos)\npontos = 10"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "Traceback (most recent call last):\n  File \"teste.py\", line 1, in <module>\n    print(pontos)\n          ^^^^^^\nNameError: name 'pontos' is not defined"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "A variável até é criada — mas na linha 2, e a linha 1 rodou antes. Python executa de cima para baixo e não olha o futuro. Ordem importa."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "**Erro 2: trocar maiúscula por minúscula.**"
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "Nome = \"Ana\"\nprint(nome)"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "Traceback (most recent call last):\n  File \"teste.py\", line 2, in <module>\n    print(nome)\n          ^^^^\nNameError: name 'nome' is not defined. Did you mean: 'Nome'?"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Para Python, `Nome` e `nome` são duas variáveis sem nenhuma relação. Note a sugestão do interpretador — quando ele oferece um *Did you mean*, quase sempre é isso mesmo."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "**Erro 3: inverter os lados da atribuição.**"
+    },
+    {
+      "conteudo": "E `\"Ana\" = nome`, com os lados invertidos?",
+      "opcoes": [
+        "Funciona igual",
+        "SyntaxError: o lado esquerdo tem que ser um nome"
+      ],
+      "correta": 1,
+      "comentario": "A prova mais direta de que `=` nao e igualdade: se fosse, os lados poderiam trocar.",
+      "tipo": "previsao"
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "\"Ana\" = nome"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "  File \"teste.py\", line 1\n    \"Ana\" = nome\n    ^^^^^\nSyntaxError: cannot assign to literal here. Maybe you meant '==' instead of '='?"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "O lado esquerdo do `=` tem que ser um nome, sempre. Não dá para colar uma etiqueta em cima de um valor literal. É a prova mais direta de que `=` não é igualdade — se fosse, os lados poderiam ser trocados."
+    },
+    {
+      "tipo": "aviso",
+      "conteudo": "Guarde para o futuro: `=` atribui, `==` compara. Trocar um pelo outro é o erro mais recorrente da programação inteira, e o Python moderno chega a te avisar disso na mensagem, como você acabou de ver. Comparação é assunto do módulo 3."
+    },
+    {
+      "tipo": "pratica",
+      "conteudo": "Crie `ficha.py`. Guarde em variáveis bem nomeadas o nome de um herói, o nível dele (número) e a guilda. Imprima a ficha. Depois, some 150 de XP usando `+=` e mostre o total antes e depois. A saída deve ser exatamente:\n\n```\nHeroi: Kael | Nivel: 4 | Guilda: Jala University\nXP inicial: 300\nXP apos a missao: 450\n```"
+    },
+    {
+      "tipo": "solucao",
+      "conteudo": "# Ficha do heroi e ganho de XP apos a missao\nnome_heroi = \"Kael\"\nnivel = 4\nguilda = \"Jala University\"\nxp = 300\n\nprint(\"Heroi:\", nome_heroi, \"| Nivel:\", nivel, \"| Guilda:\", guilda)\nprint(\"XP inicial:\", xp)\n\nxp += 150\nprint(\"XP apos a missao:\", xp)"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "Heroi: Kael | Nivel: 4 | Guilda: Jala University\nXP inicial: 300\nXP apos a missao: 450"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Repare no que a solução faz de propósito: nomes que se explicam sozinhos, uma linha em branco separando a preparação dos dados da exibição, e um comentário dizendo a intenção. Isso não muda a saída — muda quem consegue ler seu código depois."
+    },
+    {
+      "tipo": "resumo",
+      "conteudo": "| Conceito | O que é |\n|---|---|\n| variável | etiqueta com nome apontando para um valor na memória |\n| `=` | atribuição: guarda o valor da direita sob o nome da esquerda |\n| `nome` sem aspas | o valor guardado |\n| `\"nome\"` com aspas | o texto literal |\n| `x = x + 1` | calcula o lado direito primeiro, depois recola a etiqueta |\n| `+=` `-=` `*=` | atalhos para alterar o próprio valor |\n| snake_case | padrão PEP 8 para nomes de variáveis |\n| `NameError` | nome usado antes de existir, ou digitado diferente |"
+    }
+  ],
+  "prova": [
+    {
+      "pergunta": "O que este código imprime?\n\nvida = 10\nvida = 40\nprint(vida)",
+      "alternativas": [
+        "10",
+        "40",
+        "1040",
+        "50"
+      ],
+      "correta": 1,
+      "explicacao": "A segunda atribuição recola a etiqueta em outro valor. A variável aponta para um valor por vez — o mais recente."
+    },
+    {
+      "pergunta": "Qual nome de variável é INVÁLIDO?",
+      "alternativas": [
+        "xp_total",
+        "_nivel",
+        "2fase",
+        "faseDois"
+      ],
+      "correta": 2,
+      "explicacao": "Nome não pode começar com número. `faseDois` roda normalmente, mas destoa do padrão PEP 8, que pediria `fase_dois`."
+    },
+    {
+      "pergunta": "O que imprime?\n\npontos = 20\npontos += 5\npontos -= 10\nprint(pontos)",
+      "alternativas": [
+        "20",
+        "15",
+        "25",
+        "35"
+      ],
+      "correta": 1,
+      "explicacao": "20 mais 5 dá 25; menos 10 dá 15. Cada atalho altera o valor atual e regrava."
+    },
+    {
+      "pergunta": "Qual a saída?\n\ncidade = \"Recife\"\nprint(\"cidade\")",
+      "alternativas": [
+        "Recife",
+        "cidade",
+        "\"cidade\"",
+        "NameError"
+      ],
+      "correta": 1,
+      "explicacao": "Com aspas é texto literal. Para imprimir o valor guardado, seria `print(cidade)` sem aspas."
+    },
+    {
+      "pergunta": "Por que `x = x + 1` funciona, se em matemática seria impossível?",
+      "alternativas": [
+        "Python resolve equações automaticamente",
+        "O lado direito é calculado primeiro com o valor atual, e só depois o resultado é atribuído",
+        "Só funciona quando x vale zero",
+        "Não funciona, dá erro"
+      ],
+      "correta": 1,
+      "explicacao": "`=` é ordem de atribuição, não afirmação de igualdade. Direita primeiro, depois a etiqueta muda de lugar."
+    },
+    {
+      "pergunta": "Este código dá qual erro?\n\nIdade = 30\nprint(idade)",
+      "alternativas": [
+        "Nenhum, imprime 30",
+        "SyntaxError",
+        "NameError, porque `idade` e `Idade` são variáveis diferentes",
+        "TypeError"
+      ],
+      "correta": 2,
+      "explicacao": "Python diferencia maiúsculas de minúsculas nos nomes. Só existe `Idade`; `idade` nunca foi criada."
+    }
+  ],
+  "etapas": [
+    {
+      "titulo": "Etiqueta, nao caixinha",
+      "de": 0,
+      "ate": 10,
+      "gancho": "O modelo mental que vale para o resto do curso."
+    },
+    {
+      "titulo": "Trocar o valor",
+      "de": 11,
+      "ate": 15,
+      "gancho": "A etiqueta pode mudar de lugar a qualquer momento."
+    },
+    {
+      "titulo": "A conta impossivel",
+      "de": 16,
+      "ate": 22,
+      "gancho": "Por que `x = x + 1` funciona em codigo e nao em matematica."
+    },
+    {
+      "titulo": "Como nomear",
+      "de": 23,
+      "ate": 30,
+      "gancho": "Duas camadas de regra: a obrigatoria e a combinada."
+    },
+    {
+      "titulo": "Varios valores de uma vez",
+      "de": 31,
+      "ate": 34,
+      "gancho": "Misturar texto e numero no print sem converter nada."
+    },
+    {
+      "titulo": "Usar antes de existir",
+      "de": 35,
+      "ate": 43,
+      "gancho": "Os dois erros de nome que voce vai cometer hoje."
+    },
+    {
+      "titulo": "Os lados do igual",
+      "de": 44,
+      "ate": 49,
+      "gancho": "A prova de que `=` nao significa igualdade."
+    },
+    {
+      "titulo": "Sua vez",
+      "de": 50,
+      "ate": 53,
+      "gancho": "Monte a ficha de um heroi do zero."
+    }
+  ]
+}

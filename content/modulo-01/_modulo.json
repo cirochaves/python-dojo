@@ -1,0 +1,56 @@
+{
+  "slug": "modulo-01",
+  "titulo": "O Primeiro Feitiço",
+  "ordem": 1,
+  "quests": [
+    {
+      "slug": "m01-q01-o-primeiro-feitico",
+      "titulo": "O Primeiro Feitiço",
+      "raridade": "comum",
+      "xp": 60,
+      "resumo": "Fazer o computador falar — e entender cada peça do que aconteceu."
+    },
+    {
+      "slug": "m01-q02-nomes-de-poder",
+      "titulo": "Nomes de Poder",
+      "raridade": "comum",
+      "xp": 60,
+      "resumo": "Guardar valores em variáveis — e entender o que o sinal de igual realmente faz."
+    },
+    {
+      "slug": "m01-q03-tipos-de-essencia",
+      "titulo": "Os Tipos de Essência",
+      "raridade": "comum",
+      "xp": 70,
+      "resumo": "Texto, inteiro, decimal e booleano — e por que confundi-los quebra tudo."
+    },
+    {
+      "slug": "m01-q04-palavras-vivas",
+      "titulo": "Palavras Vivas",
+      "raridade": "incomum",
+      "xp": 80,
+      "resumo": "Montar texto com f-strings e dominar os métodos de string do dia a dia."
+    },
+    {
+      "slug": "m01-q05-aritmetica-arcana",
+      "titulo": "A Aritmética Arcana",
+      "raridade": "incomum",
+      "xp": 80,
+      "resumo": "Os operadores numéricos, incluindo os três que quase ninguém ensina."
+    },
+    {
+      "slug": "m01-q06-a-voz-do-invocador",
+      "titulo": "A Voz do Invocador",
+      "raridade": "incomum",
+      "xp": 90,
+      "resumo": "Receber dados de quem usa o programa — e a armadilha número um dos iniciantes."
+    },
+    {
+      "slug": "m01-q07-quando-o-feitico-falha",
+      "titulo": "Quando o Feitiço Falha",
+      "raridade": "raro",
+      "xp": 110,
+      "resumo": "Ler mensagens de erro em vez de temê-las — a habilidade mais subestimada da programação."
+    }
+  ]
+}

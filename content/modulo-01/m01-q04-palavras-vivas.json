@@ -1,0 +1,377 @@
+{
+  "slug": "m01-q04-palavras-vivas",
+  "titulo": "Palavras Vivas",
+  "raridade": "incomum",
+  "xp": 80,
+  "resumo": "Montar texto com f-strings e dominar os métodos de string do dia a dia.",
+  "licao": [
+    {
+      "tipo": "texto",
+      "conteudo": "Você já sabe grudar texto com `+` e juntar com vírgula no `print`. Os dois funcionam, mas viram um pesadelo assim que a frase cresce. Compare os três jeitos de escrever a mesma coisa:"
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "nome = \"Ana\"\nnivel = 3\n\nprint(\"O aprendiz \" + nome + \" alcancou o nivel \" + str(nivel) + \".\")\nprint(\"O aprendiz\", nome, \"alcancou o nivel\", str(nivel) + \".\")\nprint(f\"O aprendiz {nome} alcancou o nivel {nivel}.\")"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "O aprendiz Ana alcancou o nivel 3.\nO aprendiz Ana alcancou o nivel 3.\nO aprendiz Ana alcancou o nivel 3."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Mesmo resultado, três níveis de sofrimento. A primeira exige `str()` e contar espaços dentro das aspas. A segunda esbarra na pontuação (repare no truque feio para colar o ponto final). A terceira é a **f-string**, e é assim que se escreve Python moderno."
+    },
+    {
+      "tipo": "dissecacao",
+      "conteudo": "**`f`** antes das aspas — liga o modo especial. Sem ele, as chaves viram texto comum.\n\n**`{nome}`** — Python substitui pelo valor da variável na hora de montar o texto.\n\n**conversão automática** — o número 3 vira texto sozinho. Não precisa de `str()`.\n\nO `f` pode vir antes de aspas simples ou duplas, tanto faz: `f'...'` funciona igual."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Dentro das chaves cabe qualquer expressão, não só um nome de variável:"
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "xp = 320\nprint(f\"Faltam {500 - xp} XP para o proximo nivel\")\nprint(f\"O dobro seria {xp * 2}\")\nprint(f\"Metade: {xp / 2}\")"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "Faltam 180 XP para o proximo nivel\nO dobro seria 640\nMetade: 160.0"
+    },
+    {
+      "conteudo": "Antes de rodar: `media = 7.35789` e `print(f\"{media:.1f}\")`. O que aparece?",
+      "opcoes": [
+        "7.35789",
+        "7.4",
+        "7.3"
+      ],
+      "correta": 1,
+      "comentario": "`.1f` limita a uma casa decimal e arredonda — 7.35789 vira 7.4.",
+      "tipo": "previsao"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "E dá para controlar como o número aparece. Depois de dois-pontos, `.1f` significa \"decimal com 1 casa\":"
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "media = 7.35789\nprint(f\"Media: {media}\")\nprint(f\"Media: {media:.1f}\")\nprint(f\"Media: {media:.2f}\")"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "Media: 7.35789\nMedia: 7.4\nMedia: 7.36"
+    },
+    {
+      "tipo": "dica",
+      "conteudo": "`{valor:.2f}` é o que você vai usar toda vez que mostrar dinheiro, nota ou porcentagem. Sem isso, um cálculo simples exibe `33.33333333333333` na tela do usuário."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "**Parte 2: métodos de string.** Strings vêm com ordens embutidas que pertencem ao próprio valor. Chamam-se **métodos** e se acionam com um ponto depois do valor."
+    },
+    {
+      "tipo": "analogia",
+      "conteudo": "Se `print()` é uma ferramenta solta na bancada, um método é uma lâmina que já vem acoplada ao próprio objeto — como o saca-rolhas de um canivete. Você não usa \"saca-rolhas(canivete)\"; usa `canivete.saca_rolhas()`. Por isso a sintaxe é `texto.upper()` e não `upper(texto)`."
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "nome = \"ana silva\"\nprint(nome.upper())\nprint(nome.title())\nprint(nome.capitalize())\nprint(nome.replace(\"a\", \"@\"))"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "ANA SILVA\nAna Silva\nAna silva\n@n@ silv@"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "`upper()` sobe tudo, `title()` capitaliza cada palavra, `capitalize()` só a primeira letra da frase, `replace(a, b)` troca todas as ocorrências."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "O mais útil de todos no mundo real é o `strip()`, que remove espaços das pontas. Ele existe porque usuário sempre digita espaço sobrando:"
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "digitado = \"   Ciro   \"\nprint(f\"[{digitado}]\")\nprint(f\"[{digitado.strip()}]\")"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "[   Ciro   ]\n[Ciro]"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Métodos podem ser encadeados — o resultado de um vira a entrada do seguinte, lido da esquerda para a direita:"
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "digitado = \"   ana SILVA   \"\nprint(digitado.strip().lower().title())"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "Ana Silva"
+    },
+    {
+      "conteudo": "`nome = \"dojo\"`, depois `nome.upper()`, depois `print(nome)`. O que sai?",
+      "opcoes": [
+        "DOJO",
+        "dojo",
+        "erro"
+      ],
+      "correta": 1,
+      "comentario": "Strings sao imutaveis: o metodo devolveu um texto novo e ninguem guardou. A variavel nao mudou.",
+      "tipo": "previsao"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "**Parte 3: a regra que pega todo mundo.** Strings em Python são **imutáveis**: nunca mudam depois de criadas. Todo método devolve um texto **novo** e deixa o original intacto."
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "nome = \"dojo\"\nnome.upper()\nprint(nome)"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "dojo"
+    },
+    {
+      "tipo": "aviso",
+      "conteudo": "Nada de erro na tela, e mesmo assim o resultado não é o esperado. O `upper()` produziu \"DOJO\" e ninguém guardou — o valor foi calculado e descartado. Bug silencioso."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "A correção é guardar o retorno, atribuindo de volta ou a uma variável nova:"
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "nome = \"dojo\"\nnome = nome.upper()\nprint(nome)"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "DOJO"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Volte à imagem da etiqueta: o método não pinta o objeto de outra cor, ele cria um objeto novo. Você precisa recolar a etiqueta nele."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "**Parte 4: medir e inspecionar.** `len()` conta os caracteres; `in` responde se um trecho aparece no texto."
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "frase = \"Jala University\"\nprint(len(frase))\nprint(\"Jala\" in frase)\nprint(\"jala\" in frase)"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "15\nTrue\nFalse"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Três detalhes valiosos aí. O espaço conta como caractere (por isso 15 e não 14). O `in` devolve um booleano — aquele tipo que parecia inútil na quest anterior. E ele diferencia maiúscula de minúscula, que é por que se costuma comparar tudo em `lower()`."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "**Parte 5: os tropeços clássicos.**"
+    },
+    {
+      "conteudo": "`print(\"Ola, {nome}\")` sem o `f` antes das aspas. O que aparece?",
+      "opcoes": [
+        "Ola, Ana",
+        "Ola, {nome}",
+        "SyntaxError"
+      ],
+      "correta": 1,
+      "comentario": "Sem o `f`, as chaves sao texto comum e saem impressas literalmente. Sem erro, so saida errada.",
+      "tipo": "previsao"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "**Erro 1: esquecer o `f`.**"
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "nome = \"Ana\"\nprint(\"Ola, {nome}\")"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "Ola, {nome}"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Sem erro, só saída errada. Se você vir chaves na tela, faltou o `f`."
+    },
+    {
+      "conteudo": "`nivel = 3` e depois `nivel.upper()`. Qual erro?",
+      "opcoes": [
+        "TypeError",
+        "AttributeError",
+        "ValueError"
+      ],
+      "correta": 1,
+      "comentario": "AttributeError: aquele tipo nao possui esse recurso. Um int nao tem metodos de texto.",
+      "tipo": "previsao"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "**Erro 2: chamar método de string em número.**"
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "nivel = 3\nprint(nivel.upper())"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "Traceback (most recent call last):\n  File \"teste.py\", line 2, in <module>\n    print(nivel.upper())\n          ^^^^^^^^^^^\nAttributeError: 'int' object has no attribute 'upper'"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Erro novo: `AttributeError`. Ele diz que o objeto não possui aquele recurso — um `int` não tem `upper()` porque não faz sentido. A mensagem sempre revela o tipo real do valor, o que a torna ótima para diagnóstico."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "**Erro 3: esquecer os parênteses do método.**"
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "nome = \"dojo\"\nprint(nome.upper)"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "<built-in method upper of str object at 0x7fad26dfd200>"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Sem os parênteses você apenas mencionou o método, não o executou — e Python imprime a descrição interna dele. Se aparecer algo com `built-in method` na tela, faltaram os parênteses. (O número no fim é um endereço de memória e muda a cada execução.)"
+    },
+    {
+      "tipo": "pratica",
+      "conteudo": "Crie `cadastro.py`. O nome abaixo chegou bagunçado, como chegaria de um formulário real. Limpe-o e monte a saudação. Use f-string e encadeamento de métodos.\n\n```python\nentrada = \"   cIRO santos   \"\nxp = 1250\nmissoes = 7\n```\n\nSaída esperada:\n\n```\nBem-vindo, Ciro Santos!\nSeu nome tem 11 caracteres.\nMedia de XP por missao: 178.57\n```"
+    },
+    {
+      "tipo": "solucao",
+      "conteudo": "# Limpa o nome vindo do formulario e monta o resumo do aprendiz\nentrada = \"   cIRO santos   \"\nxp = 1250\nmissoes = 7\n\nnome = entrada.strip().lower().title()\nmedia = xp / missoes\n\nprint(f\"Bem-vindo, {nome}!\")\nprint(f\"Seu nome tem {len(nome)} caracteres.\")\nprint(f\"Media de XP por missao: {media:.2f}\")"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "Bem-vindo, Ciro Santos!\nSeu nome tem 11 caracteres.\nMedia de XP por missao: 178.57"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "O encadeamento merece atenção: `.lower()` antes de `.title()` não é decoração. Sem ele, `title()` aplicado a `cIRO` devolveria `CIro` — o método só garante a inicial maiúscula, não rebaixa o resto. Zerar tudo em minúsculas antes é o que torna a limpeza confiável para qualquer bagunça de entrada."
+    },
+    {
+      "tipo": "resumo",
+      "conteudo": "| Recurso | O que faz |\n|---|---|\n| `f\"...{x}...\"` | encaixa valores no texto |\n| `{x:.2f}` | formata com 2 casas decimais |\n| `.upper()` `.lower()` | tudo maiúsculo / minúsculo |\n| `.title()` | inicial de cada palavra |\n| `.strip()` | remove espaços das pontas |\n| `.replace(a, b)` | troca ocorrências |\n| `len(texto)` | quantidade de caracteres |\n| `\"x\" in texto` | devolve True ou False |\n| imutabilidade | métodos devolvem texto novo; guarde o retorno |\n| `AttributeError` | o tipo não possui aquele método |"
+    }
+  ],
+  "prova": [
+    {
+      "pergunta": "O que imprime?\n\nvida = 5\nprint(f\"Vida: {vida * 2}\")",
+      "alternativas": [
+        "Vida: 10",
+        "Vida: 5 * 2",
+        "Vida: {vida * 2}",
+        "Vida: 55"
+      ],
+      "correta": 0,
+      "explicacao": "Dentro das chaves Python calcula a expressão antes de encaixar o resultado no texto."
+    },
+    {
+      "pergunta": "Qual o valor final de `nome`?\n\nnome = \"dojo\"\nnome.upper()\nprint(nome)",
+      "alternativas": [
+        "DOJO",
+        "dojo",
+        "Dojo",
+        "AttributeError"
+      ],
+      "correta": 1,
+      "explicacao": "Strings são imutáveis. O método devolveu \"DOJO\", mas ninguém guardou o retorno, então a variável não mudou."
+    },
+    {
+      "pergunta": "Qual a saída de `print(f\"{2/3:.2f}\")`?",
+      "alternativas": [
+        "0.67",
+        "0.6666666666666666",
+        "0.66",
+        "2/3"
+      ],
+      "correta": 0,
+      "explicacao": "`.2f` limita a duas casas decimais e arredonda o resultado."
+    },
+    {
+      "pergunta": "O que `len(\"  oi  \".strip())` devolve?",
+      "alternativas": [
+        "6",
+        "2",
+        "4",
+        "0"
+      ],
+      "correta": 1,
+      "explicacao": "O `strip()` remove os espaços das pontas primeiro, sobrando \"oi\", que tem 2 caracteres."
+    },
+    {
+      "pergunta": "`nivel = 3` seguido de `nivel.upper()` gera qual erro?",
+      "alternativas": [
+        "TypeError",
+        "ValueError",
+        "AttributeError, porque int não tem o método upper",
+        "Nenhum, imprime 3"
+      ],
+      "correta": 2,
+      "explicacao": "AttributeError significa que aquele tipo não possui esse recurso. Métodos de texto pertencem só a strings."
+    },
+    {
+      "pergunta": "Por que `\"cIRO\".lower().title()` é mais confiável que `\"cIRO\".title()`?",
+      "alternativas": [
+        "Não há diferença, o resultado é o mesmo",
+        "title() só garante a inicial maiúscula e deixa o resto como estava, então zerar em minúsculas antes corrige qualquer bagunça",
+        "lower() é obrigatório antes de qualquer método",
+        "title() sozinho dá erro"
+      ],
+      "correta": 1,
+      "explicacao": "`\"cIRO\".title()` devolveria \"CIro\". O `lower()` normaliza tudo antes, tornando o resultado previsível para qualquer entrada."
+    }
+  ],
+  "etapas": [
+    {
+      "titulo": "Tres jeitos, um resultado",
+      "de": 0,
+      "ate": 8,
+      "gancho": "Do jeito sofrido ao jeito moderno de montar texto."
+    },
+    {
+      "titulo": "Formatar numeros",
+      "de": 9,
+      "ate": 12,
+      "gancho": "Duas casas decimais em vez de 33.33333333333333."
+    },
+    {
+      "titulo": "Metodos: ferramentas acopladas",
+      "de": 13,
+      "ate": 24,
+      "gancho": "Por que se escreve `texto.upper()` e nao `upper(texto)`."
+    },
+    {
+      "titulo": "Strings nao mudam",
+      "de": 25,
+      "ate": 34,
+      "gancho": "A armadilha silenciosa da imutabilidade."
+    },
+    {
+      "titulo": "Medir e procurar",
+      "de": 35,
+      "ate": 38,
+      "gancho": "len() e o operador `in`."
+    },
+    {
+      "titulo": "Os tres tropecos",
+      "de": 39,
+      "ate": 51,
+      "gancho": "Faltou o f, faltou o parentese, era um numero."
+    },
+    {
+      "titulo": "Sua vez",
+      "de": 52,
+      "ate": 56,
+      "gancho": "Limpe um nome bagunçado vindo de formulario."
+    }
+  ]
+}

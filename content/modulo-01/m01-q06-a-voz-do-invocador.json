@@ -1,0 +1,342 @@
+{
+  "slug": "m01-q06-a-voz-do-invocador",
+  "titulo": "A Voz do Invocador",
+  "raridade": "incomum",
+  "xp": 90,
+  "resumo": "Receber dados de quem usa o programa — e a armadilha número um dos iniciantes.",
+  "licao": [
+    {
+      "tipo": "texto",
+      "conteudo": "Seus programas até agora eram monólogos: rodavam sempre iguais. Com `input()` eles passam a ouvir, e é aí que viram ferramentas de verdade."
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "nome = input(\"Qual seu nome? \")\nprint(f\"Bem-vindo ao Dojo, {nome}!\")"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "Qual seu nome? Ciro\nBem-vindo ao Dojo, Ciro!"
+    },
+    {
+      "tipo": "dissecacao",
+      "conteudo": "**`input(...)`** — pausa o programa e espera a pessoa digitar e apertar Enter.\n\n**o texto entre parênteses** — aparece na tela como pergunta. É opcional, mas sem ele o usuário fica olhando um cursor piscando sem saber o que fazer.\n\n**`nome = `** — o valor digitado precisa ser guardado, senão se perde. `input()` sem atribuição executa e joga fora o que recebeu.\n\nNa saída acima, `Qual seu nome? ` e `Ciro` estão na mesma linha porque a pergunta não quebra linha e o que a pessoa digita aparece logo em seguida."
+    },
+    {
+      "tipo": "dica",
+      "conteudo": "Deixe um espaço no final da pergunta — `\"Qual seu nome? \"` — para o que a pessoa digita não colar no ponto de interrogação."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "**Parte 2: a armadilha.** Esta é, com folga, a causa número um de confusão de quem está começando."
+    },
+    {
+      "tipo": "aviso",
+      "conteudo": "`input()` devolve **sempre** uma string. Sempre. Mesmo que a pessoa digite 25, você recebe o texto `\"25\"`, não o número 25. Não existe exceção."
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "idade = input(\"Sua idade: \")\nprint(type(idade))"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "Sua idade: 25\n<class 'str'>"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "As consequências vêm em dois sabores. O primeiro é barulhento e fácil de achar:"
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "idade = input(\"Sua idade: \")\nprint(idade + 1)"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "Sua idade: 25\nTraceback (most recent call last):\n  File \"teste.py\", line 2, in <module>\n    print(idade + 1)\n          ~~~~~~^~~\nTypeError: can only concatenate str (not \"int\") to str"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "O segundo é silencioso, e por isso muito pior:"
+    },
+    {
+      "conteudo": "A pessoa digita 5 em `quantidade = input(...)`. Depois vem `print(quantidade * 3)`. O que aparece?",
+      "opcoes": [
+        "15",
+        "555",
+        "TypeError"
+      ],
+      "correta": 1,
+      "comentario": "input() devolve texto, e texto vezes numero repete o texto. Nenhum erro, resposta errada.",
+      "tipo": "previsao"
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "quantidade = input(\"Quantas pocoes? \")\nprint(quantidade * 3)"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "Quantas pocoes? 5\n555"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Nenhum erro. O programa roda, entrega `555` e segue em frente. Lembra da quest sobre tipos: texto vezes número **repete o texto**. O aluno esperava 15, recebeu 555, e não tem nenhuma mensagem para investigar."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "**Parte 3: a correção.** Converta no momento em que recebe:"
+    },
+    {
+      "conteudo": "Como se le `int(input(\"Idade: \"))`?",
+      "opcoes": [
+        "De fora para dentro: int primeiro",
+        "De dentro para fora: input pega o texto, int converte"
+      ],
+      "correta": 1,
+      "comentario": "O que esta mais dentro roda primeiro. O input entrega a string, e o int a transforma em numero.",
+      "tipo": "previsao"
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "idade = int(input(\"Sua idade: \"))\nprint(f\"Ano que vem voce tera {idade + 1}\")"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "Sua idade: 25\nAno que vem voce tera 26"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Leia `int(input(...))` de **dentro para fora**: primeiro o `input` roda e devolve o texto; depois o `int` recebe esse texto e devolve o número. Duas ordens numa linha só."
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "altura = float(input(\"Sua altura em metros: \"))\nprint(f\"Voce tem {altura * 100:.0f} centimetros\")"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "Sua altura em metros: 1.75\nVoce tem 175 centimetros"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Se preferir, dá para separar em duas linhas — é mais longo, porém mais fácil de depurar quando algo dá errado:"
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "texto_digitado = input(\"Sua idade: \")\nidade = int(texto_digitado)\nprint(idade + 1)"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "Sua idade: 40\n41"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "**Parte 4: limpar o que chega.** Usuário digita espaço sobrando, mistura maiúsculas, erra o formato. É aqui que os métodos da quest 4 se juntam ao `input`:"
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "nome = input(\"Nome: \").strip().title()\nprint(f\"[{nome}]\")"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "Nome:    ana silva   \n[Ana Silva]"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Repare que o `.strip().title()` foi aplicado direto no retorno do `input`, sem variável intermediária. Isso funciona porque `input()` devolve uma string, e strings têm esses métodos."
+    },
+    {
+      "tipo": "aviso",
+      "conteudo": "Se a pessoa digitar algo que não é número, `int()` quebra com `ValueError` e o programa morre ali. Tratar isso com elegância exige `try/except`, que é assunto do módulo 7. Por ora, saiba que o risco existe e que não é falha sua."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "**Parte 5: os erros.**"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "**Erro 1: digitar texto onde se espera número.**"
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "idade = int(input(\"Sua idade: \"))"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "Sua idade: vinte\nTraceback (most recent call last):\n  File \"teste.py\", line 1, in <module>\n    idade = int(input(\"Sua idade: \"))\n            ^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: invalid literal for int() with base 10: 'vinte'"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "**Erro 2: usar `int()` num decimal digitado.**"
+    },
+    {
+      "conteudo": "A pessoa digita 1.75 e o codigo e `int(input())`. O que acontece?",
+      "opcoes": [
+        "Vira 1",
+        "Vira 2",
+        "ValueError"
+      ],
+      "correta": 2,
+      "comentario": "`int()` so aceita texto de numero inteiro. Para decimais use `float()`.",
+      "tipo": "previsao"
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "altura = int(input(\"Altura: \"))"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "Altura: 1.75\nTraceback (most recent call last):\n  File \"teste.py\", line 1, in <module>\n    altura = int(input(\"Altura: \"))\n             ^^^^^^^^^^^^^^^^^^^^^\nValueError: invalid literal for int() with base 10: '1.75'"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Pega muita gente de surpresa: `int(\"1.75\")` falha mesmo sendo um número. A função só aceita texto de inteiro. Para decimais, use `float()`. Se você realmente quer só a parte inteira, converta em duas etapas: `int(float(\"1.75\"))`."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "**Erro 3: esquecer de guardar o que foi digitado.**"
+    },
+    {
+      "conteudo": "`input(\"Nome: \")` sozinho, sem `nome =` na frente. Qual o problema?",
+      "opcoes": [
+        "Nenhum",
+        "O valor digitado e descartado",
+        "O programa nao pausa"
+      ],
+      "correta": 1,
+      "comentario": "O input roda e devolve o texto, mas sem atribuicao ninguem guarda. Sem variavel, nao ha memoria.",
+      "tipo": "previsao"
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "input(\"Seu nome: \")\nprint(\"Ola, \" + nome)"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "Seu nome: Ciro\nTraceback (most recent call last):\n  File \"teste.py\", line 2, in <module>\n    print(\"Ola, \" + nome)\n                   ^^^^\nNameError: name 'nome' is not defined"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "O `input` rodou, a pessoa digitou, e o valor foi descartado porque ninguém o guardou numa variável. Sem atribuição, não existe memória."
+    },
+    {
+      "tipo": "pratica",
+      "conteudo": "Crie `ficha_interativa.py`. Pergunte o nome do aprendiz, o XP total e quantas missões ele completou. Limpe o nome, converta os números e mostre a ficha com a média de XP por missão em duas casas decimais.\n\nCom as respostas `   ciro SANTOS   `, `1250` e `7`, a saída deve ser:\n\n```\nAprendiz: Ciro Santos\nXP total: 1250\nMissoes: 7\nMedia por missao: 178.57\n```"
+    },
+    {
+      "tipo": "solucao",
+      "conteudo": "# Ficha do aprendiz montada a partir do que ele digita\nnome = input(\"Nome do aprendiz: \").strip().title()\nxp = int(input(\"XP total: \"))\nmissoes = int(input(\"Missoes completadas: \"))\n\nmedia = xp / missoes\n\nprint(f\"Aprendiz: {nome}\")\nprint(f\"XP total: {xp}\")\nprint(f\"Missoes: {missoes}\")\nprint(f\"Media por missao: {media:.2f}\")"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Três decisões de projeto nessa solução, e cada uma evita um bug real: limpar o nome na entrada (usuário digita torto), converter os números na entrada (senão a média vira concatenação ou erro), e formatar a média na saída (senão aparece 178.57142857142858 na tela)."
+    },
+    {
+      "tipo": "resumo",
+      "conteudo": "| Item | O que saber |\n|---|---|\n| `input(\"pergunta \")` | pausa e devolve o que foi digitado |\n| tipo do retorno | **sempre** `str` |\n| `int(input(...))` | lê e converte para inteiro |\n| `float(input(...))` | lê e converte para decimal |\n| `input().strip()` | limpa espaços na entrada |\n| `\"5\" * 3` | vira `555`, não 15 — bug silencioso |\n| `int(\"1.75\")` | falha; use `float()` |\n| sem atribuição | o valor digitado se perde |\n| `ValueError` | a pessoa digitou algo que não é número |"
+    }
+  ],
+  "prova": [
+    {
+      "pergunta": "Que tipo `input()` devolve quando a pessoa digita 7?",
+      "alternativas": [
+        "int",
+        "float",
+        "str",
+        "depende do que foi digitado"
+      ],
+      "correta": 2,
+      "explicacao": "Sempre string, sem exceção. Se você precisa de número, a conversão é responsabilidade sua."
+    },
+    {
+      "pergunta": "Como ler um número inteiro corretamente?",
+      "alternativas": [
+        "n = input(\"n: \")",
+        "n = int(input(\"n: \"))",
+        "n = input(int(\"n: \"))",
+        "n = str(input(\"n: \"))"
+      ],
+      "correta": 1,
+      "explicacao": "Lê-se de dentro para fora: o `input` roda primeiro e entrega o texto; o `int` converte esse texto em número."
+    },
+    {
+      "pergunta": "O que este código imprime se a pessoa digitar 3?\n\nx = input(\"n: \")\nprint(x * 2)",
+      "alternativas": [
+        "6",
+        "33",
+        "3 3",
+        "TypeError"
+      ],
+      "correta": 1,
+      "explicacao": "`x` é a string \"3\", e multiplicar string por número repete o texto. Nenhum erro, resposta errada — o pior tipo de bug."
+    },
+    {
+      "pergunta": "A pessoa digita 1.75 e o código é `int(input())`. O que acontece?",
+      "alternativas": [
+        "Vira 1",
+        "Vira 2",
+        "ValueError, porque int() não aceita texto com ponto decimal",
+        "Vira 1.75"
+      ],
+      "correta": 2,
+      "explicacao": "`int()` só converte texto de número inteiro. Para decimais use `float()`, ou `int(float(\"1.75\"))` se quiser mesmo truncar."
+    },
+    {
+      "pergunta": "Por que `input(\"Nome: \")` sozinho, sem `nome =` na frente, causa problema?",
+      "alternativas": [
+        "Não causa, funciona igual",
+        "Dá SyntaxError",
+        "O valor digitado é descartado, e usar `nome` depois dá NameError",
+        "O programa não pausa"
+      ],
+      "correta": 2,
+      "explicacao": "O input roda e devolve o texto, mas sem atribuição ninguém guarda o retorno. Sem variável, não há memória."
+    },
+    {
+      "pergunta": "Qual a vantagem de `input(\"Nome: \").strip().title()`?",
+      "alternativas": [
+        "Converte o texto em número",
+        "Remove espaços sobrando e normaliza a capitalização, tornando a entrada confiável",
+        "Impede que a pessoa digite números",
+        "Acelera o programa"
+      ],
+      "correta": 1,
+      "explicacao": "Usuário digita torto: espaço sobrando, maiúsculas trocadas. Limpar na entrada evita bugs difíceis de rastrear depois."
+    }
+  ],
+  "etapas": [
+    {
+      "titulo": "O programa que ouve",
+      "de": 0,
+      "ate": 4,
+      "gancho": "input(): a ordem que pausa e espera."
+    },
+    {
+      "titulo": "A armadilha numero um",
+      "de": 5,
+      "ate": 15,
+      "gancho": "O que input() devolve, e por que isso quebra contas."
+    },
+    {
+      "titulo": "Converter na entrada",
+      "de": 16,
+      "ate": 25,
+      "gancho": "int(input()) lido de dentro para fora."
+    },
+    {
+      "titulo": "Limpar o que chega",
+      "de": 26,
+      "ate": 31,
+      "gancho": "Usuario digita torto — e isso e previsivel."
+    },
+    {
+      "titulo": "Quando a conversao falha",
+      "de": 32,
+      "ate": 43,
+      "gancho": "Os tres erros de entrada."
+    },
+    {
+      "titulo": "Sua vez",
+      "de": 44,
+      "ate": 49,
+      "gancho": "Monte uma ficha a partir do que a pessoa digita."
+    }
+  ]
+}

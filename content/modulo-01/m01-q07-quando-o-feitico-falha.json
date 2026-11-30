@@ -1,0 +1,303 @@
+{
+  "slug": "m01-q07-quando-o-feitico-falha",
+  "titulo": "Quando o Feitiço Falha",
+  "raridade": "raro",
+  "xp": 110,
+  "resumo": "Ler mensagens de erro em vez de temê-las — a habilidade mais subestimada da programação.",
+  "licao": [
+    {
+      "tipo": "texto",
+      "conteudo": "Existe uma diferença brutal entre quem programa há um mês e quem programa há um ano, e quase nunca é a quantidade de comandos que sabe de cor. É a velocidade com que lê um erro e sabe o que fazer."
+    },
+    {
+      "tipo": "analogia",
+      "conteudo": "Erro não é bronca, é **diagnóstico**. Imagine um mecânico que, ao ver uma luz no painel, se desesperasse e trocasse o carro inteiro. A luz existe justamente para poupar trabalho: ela diz onde olhar. O interpretador do Python está do seu lado — ele para o programa, aponta a linha, nomeia o problema e às vezes até sugere a correção."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "**Parte 1: anatomia de um traceback.** Quando algo quebra, Python imprime um relatório. Ele se lê **de baixo para cima**."
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "print(\"inicio\")\nidade = 30\nprint(\"Idade: \" + idade)\nprint(\"fim\")"
+    },
+    {
+      "conteudo": "Um traceback tem varias linhas. Por onde voce comeca a ler?",
+      "opcoes": [
+        "Pela primeira linha",
+        "Pela ultima linha",
+        "Pelo meio, onde esta o arquivo"
+      ],
+      "correta": 1,
+      "comentario": "A ultima linha traz o tipo do erro e a explicacao. Leia sempre de baixo para cima.",
+      "tipo": "previsao"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "inicio\nTraceback (most recent call last):\n  File \"teste.py\", line 3, in <module>\n    print(\"Idade: \" + idade)\n          ~~~~~~~~~~^~~~~~~\nTypeError: can only concatenate str (not \"int\") to str"
+    },
+    {
+      "tipo": "dissecacao",
+      "conteudo": "**`inicio`** — o programa rodou normalmente até a linha 1. Isso já é informação: o problema não está antes disso.\n\n**`Traceback (most recent call last)`** — marca o início do relatório. Traceback significa \"rastro de volta\".\n\n**`File \"teste.py\", line 3`** — arquivo e linha exatos onde parou.\n\n**a linha de código repetida** — Python mostra o trecho culpado.\n\n**`~~~~^~~~`** — os til e o circunflexo apontam a operação problemática dentro da linha.\n\n**última linha** — o tipo do erro (`TypeError`) e a explicação. É aqui que você começa a ler.\n\n**`fim` não apareceu** — o programa morreu na linha 3 e nunca chegou na 4. Erro interrompe tudo."
+    },
+    {
+      "tipo": "dica",
+      "conteudo": "Ordem de leitura: (1) última linha, para saber **o que** houve; (2) número da linha, para saber **onde**; (3) o trecho com `^`, para saber **qual parte**. Três olhadas resolvem a maioria dos casos."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "**Parte 2: o catálogo.** Estes são os erros que vão aparecer no seu primeiro mês. Reconhecer o nome já reduz o problema pela metade."
+    },
+    {
+      "tipo": "tabela",
+      "conteudo": "| Erro | Significado | Causa típica |\n|---|---|---|\n| `SyntaxError` | a frase está malformada | parêntese ou aspa não fechados |\n| `IndentationError` | espaçamento errado no início da linha | mistura de tab e espaço |\n| `NameError` | nome que não existe | erro de digitação, ou uso antes de criar |\n| `TypeError` | operação impossível para esses tipos | somar texto com número |\n| `ValueError` | tipo certo, conteúdo impróprio | `int(\"abc\")` |\n| `AttributeError` | o tipo não tem esse recurso | `.upper()` num número |\n| `ZeroDivisionError` | divisão por zero | divisor variável que zerou |\n| `IndexError` | posição inexistente | assunto do módulo 2 |\n| `KeyError` | chave inexistente | assunto do módulo 4 |"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "**Parte 3: a divisão que mais importa.** Os erros se separam em duas famílias, e reconhecer a família muda onde você procura."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "**Erros de sintaxe** acontecem *antes* de o programa rodar. Python lê o arquivo inteiro, não entende a frase, e desiste sem executar nada. O sinal característico: **nenhuma** saída aparece, nem os `print` que vinham antes."
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "print(\"linha 1\")\nprint(\"linha 2\"\nprint(\"linha 3\")"
+    },
+    {
+      "conteudo": "Seu programa nao imprime absolutamente nada, nem os prints do comeco. O que isso indica?",
+      "opcoes": [
+        "Erro de logica no meio",
+        "SyntaxError: o programa nem chegou a rodar",
+        "O computador travou"
+      ],
+      "correta": 1,
+      "comentario": "Erro de sintaxe e detectado antes da execucao. Procure aspas ou parenteses abertos.",
+      "tipo": "previsao"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "  File \"teste.py\", line 2\n    print(\"linha 2\"\n         ^\nSyntaxError: '(' was never closed"
+    },
+    {
+      "tipo": "aviso",
+      "conteudo": "Repare: `linha 1` **não** foi impressa, embora estivesse correta. Se o seu programa não imprime absolutamente nada, o erro é de sintaxe — e não adianta procurar lógica errada."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "**Erros de execução** acontecem *durante* a corrida. O programa começa, roda um pedaço, e morre no meio. O sinal característico: parte da saída aparece antes do traceback, como no primeiro exemplo desta lição."
+    },
+    {
+      "tipo": "dica",
+      "conteudo": "Num `SyntaxError`, o problema costuma estar na linha apontada **ou na anterior** — Python só percebe que algo ficou aberto quando chega na linha seguinte. No exemplo acima ele apontou a linha 2, e a linha 2 é mesmo a culpada; mas se o parêntese aberto estivesse na 1, ele apontaria a 2 do mesmo jeito."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "**Parte 4: o erro que só o Python tem.** Espaçamento no início da linha é obrigatório e significativo. Isso vai importar de verdade no módulo 3, mas o erro pode aparecer antes disso, por acidente:"
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "print(\"a\")\n   print(\"b\")"
+    },
+    {
+      "conteudo": "`print(\"a\")` na linha 1 e `   print(\"b\")` com espacos na linha 2. Funciona?",
+      "opcoes": [
+        "Sim, espaco e ignorado",
+        "Nao: IndentationError"
+      ],
+      "correta": 1,
+      "comentario": "Em Python o recuo tem significado sintatico. Espaco no inicio sem motivo e erro.",
+      "tipo": "previsao"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "  File \"teste.py\", line 2\n    print(\"b\")\nIndentationError: unexpected indent"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "*Unexpected indent* significa \"espaço no começo da linha sem motivo\". Em outras linguagens isso seria ignorado; em Python, o recuo tem significado sintático. Se você colou código da internet e apareceu esse erro, quase sempre é isso."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "**Parte 5: método de depuração.** Quando o erro não é óbvio, siga esta sequência em vez de mexer no código ao acaso."
+    },
+    {
+      "tipo": "tabela",
+      "conteudo": "| Passo | O que fazer |\n|---|---|\n| 1 | Leia a **última** linha inteira, sem pular palavras |\n| 2 | Vá até o número da linha citada |\n| 3 | Se for `NameError`, confira a grafia caractere por caractere |\n| 4 | Se for `TypeError`, imprima `type()` de cada variável envolvida |\n| 5 | Se nada aparecer na tela, procure aspas ou parênteses abertos |\n| 6 | Se ainda não achou, cole a **mensagem completa** no buscador |"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "O passo 4 merece destaque, porque resolve a maior categoria de bugs de iniciante. Quando algo não faz sentido, imprima os tipos:"
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "quantidade = \"5\"\npreco = 10\nprint(type(quantidade), type(preco))\nprint(quantidade * preco)"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "<class 'str'> <class 'int'>\n5555555555"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Duas linhas de investigação e o mistério acabou: `quantidade` é texto, não número. Sem os `type()`, você ficaria olhando para `5555555555` sem entender de onde saiu."
+    },
+    {
+      "conteudo": "Um TypeError aparece e voce nao entende. Qual o primeiro passo?",
+      "opcoes": [
+        "Apagar a linha e reescrever",
+        "Imprimir type() de cada variavel envolvida",
+        "Reinstalar o Python"
+      ],
+      "correta": 1,
+      "comentario": "TypeError e quase sempre um valor que esta como texto sem voce perceber. Duas linhas de type() revelam.",
+      "tipo": "previsao"
+    },
+    {
+      "tipo": "dica",
+      "conteudo": "Colar a mensagem de erro no buscador não é trapaça nem sinal de fraqueza — é o que programadores profissionais fazem todo dia. Cole a **última linha** do traceback, sem os nomes dos seus arquivos e variáveis, que são específicos do seu caso."
+    },
+    {
+      "tipo": "pratica",
+      "conteudo": "O programa abaixo tem **três** erros. Sem rodar, identifique cada um, diga qual erro Python daria, e escreva a versão corrigida.\n\n```python\nnome = input(\"Nome: \"\nidade = input(\"Idade: \")\nprint(\"Ola, \" + Nome)\nprint(\"Ano que vem: \" + idade + 1)\n```"
+    },
+    {
+      "tipo": "solucao",
+      "conteudo": "# Erro 1 (linha 1): parentese do input nunca fechado -> SyntaxError\n#   Nada roda: erro de sintaxe barra o programa antes de comecar.\n# Erro 2 (linha 3): 'Nome' com maiuscula, mas a variavel e 'nome' -> NameError\n# Erro 3 (linha 4): idade e string vinda do input, somada com int -> TypeError\n\nnome = input(\"Nome: \")\nidade = int(input(\"Idade: \"))\nprint(\"Ola, \" + nome)\nprint(f\"Ano que vem: {idade + 1}\")"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Repare na ordem em que os erros apareceriam: **só o primeiro**. Como é `SyntaxError`, o programa nem começa, e os outros dois ficam escondidos até você corrigir a linha 1. Por isso corrigir erros é sempre um de cada vez, rodando de novo a cada correção — nunca tente adivinhar todos de uma vez."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "E note a última linha da correção: em vez de `\"Ano que vem: \" + str(idade + 1)`, usei f-string. Quando você precisa de `str()` para grudar texto e número, quase sempre a f-string é mais limpa."
+    },
+    {
+      "tipo": "resumo",
+      "conteudo": "| Item | O que lembrar |\n|---|---|\n| leitura do traceback | de baixo para cima: tipo, linha, trecho |\n| nenhuma saída antes do erro | é `SyntaxError`, o programa nem rodou |\n| saída parcial antes do erro | erro de execução, morreu no meio |\n| `SyntaxError` | frase malformada; olhe a linha citada e a anterior |\n| `IndentationError` | espaço indevido no início da linha |\n| `NameError` | nome inexistente ou grafado diferente |\n| `TypeError` | tipos incompatíveis; imprima `type()` |\n| `ValueError` | tipo certo, conteúdo impróprio |\n| corrigir | um erro por vez, rodando de novo a cada correção |\n| buscar | cole a última linha do traceback |"
+    }
+  ],
+  "prova": [
+    {
+      "pergunta": "Em que parte do traceback está o tipo do problema?",
+      "alternativas": [
+        "Na primeira linha",
+        "Na última linha",
+        "Junto do nome do arquivo",
+        "Não aparece"
+      ],
+      "correta": 1,
+      "explicacao": "A última linha traz o tipo e a explicação. Leia sempre de baixo para cima."
+    },
+    {
+      "pergunta": "Seu programa não imprime absolutamente nada, nem os prints do começo. O que isso indica?",
+      "alternativas": [
+        "Erro de lógica no meio do código",
+        "SyntaxError: o programa nem chegou a rodar",
+        "O computador está lento",
+        "Faltou converter um tipo"
+      ],
+      "correta": 1,
+      "explicacao": "Erro de sintaxe é detectado antes da execução. Se saída nenhuma apareceu, procure aspas ou parênteses abertos."
+    },
+    {
+      "pergunta": "`int(\"dez\")` gera qual erro?",
+      "alternativas": [
+        "ValueError",
+        "TypeError",
+        "NameError",
+        "SyntaxError"
+      ],
+      "correta": 0,
+      "explicacao": "O tipo do argumento está certo (string é o que `int` aceita), mas o conteúdo não representa um número. Isso é ValueError."
+    },
+    {
+      "pergunta": "Você escreveu `pirnt(\"oi\")`. O que acontece?",
+      "alternativas": [
+        "SyntaxError, porque escreveu errado",
+        "NameError, porque não existe nada chamado pirnt",
+        "Nada, Python corrige sozinho",
+        "TypeError"
+      ],
+      "correta": 1,
+      "explicacao": "A frase está bem formada — parênteses e aspas corretos. Python só não conhece esse nome. Digitação errada em nome quase sempre vira NameError."
+    },
+    {
+      "pergunta": "Qual o primeiro passo quando um TypeError aparece e você não entende o motivo?",
+      "alternativas": [
+        "Apagar a linha e escrever de outro jeito",
+        "Imprimir `type()` de cada variável envolvida",
+        "Reinstalar o Python",
+        "Trocar todas as aspas duplas por simples"
+      ],
+      "correta": 1,
+      "explicacao": "TypeError é quase sempre um valor que está como texto sem você perceber. Duas linhas de `type()` revelam isso na hora."
+    },
+    {
+      "pergunta": "Um programa tem um SyntaxError na linha 1 e um NameError na linha 5. O que você vê ao rodar?",
+      "alternativas": [
+        "Os dois erros listados",
+        "Só o NameError",
+        "Só o SyntaxError, porque o programa nem começa a rodar",
+        "Nenhum erro"
+      ],
+      "correta": 2,
+      "explicacao": "Erros de sintaxe barram a execução inteira. Os demais só aparecem depois que a sintaxe estiver correta — por isso se corrige um de cada vez."
+    },
+    {
+      "pergunta": "`nivel = 3` seguido de `print(nivel.upper())` gera qual erro?",
+      "alternativas": [
+        "TypeError",
+        "AttributeError",
+        "ValueError",
+        "NameError"
+      ],
+      "correta": 1,
+      "explicacao": "AttributeError significa que aquele tipo não possui esse recurso. Um int não tem métodos de texto."
+    }
+  ],
+  "etapas": [
+    {
+      "titulo": "Erro e diagnostico",
+      "de": 0,
+      "ate": 3,
+      "gancho": "A leitura que separa quem trava de quem resolve."
+    },
+    {
+      "titulo": "Anatomia de um traceback",
+      "de": 4,
+      "ate": 8,
+      "gancho": "Cada linha do relatorio, e por onde comecar."
+    },
+    {
+      "titulo": "O catalogo",
+      "de": 9,
+      "ate": 12,
+      "gancho": "Os nove erros que aparecem no primeiro mes."
+    },
+    {
+      "titulo": "Antes ou durante",
+      "de": 13,
+      "ate": 18,
+      "gancho": "O sinal que diz onde procurar sem pensar."
+    },
+    {
+      "titulo": "O erro so do Python",
+      "de": 19,
+      "ate": 23,
+      "gancho": "Recuo no inicio da linha tem significado."
+    },
+    {
+      "titulo": "Metodo de depuracao",
+      "de": 24,
+      "ate": 31,
+      "gancho": "Seis passos, e o que fazer quando nada faz sentido."
+    },
+    {
+      "titulo": "Sua vez",
+      "de": 32,
+      "ate": 35,
+      "gancho": "Ache tres erros num programa quebrado."
+    }
+  ]
+}

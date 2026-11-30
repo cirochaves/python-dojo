@@ -1,0 +1,351 @@
+{
+  "slug": "m01-q03-tipos-de-essencia",
+  "titulo": "Os Tipos de Essência",
+  "raridade": "comum",
+  "xp": 70,
+  "resumo": "Texto, inteiro, decimal e booleano — e por que confundi-los quebra tudo.",
+  "licao": [
+    {
+      "tipo": "texto",
+      "conteudo": "Todo valor em Python tem um **tipo**, e o tipo decide o que é possível fazer com ele. Essa é a fonte de metade dos erros de iniciante — não porque seja difícil, mas porque ninguém explica direito."
+    },
+    {
+      "tipo": "analogia",
+      "conteudo": "Pense em materiais de oficina. Madeira e ferro são ambos \"material\", mas você não solda madeira nem lixa ferro do mesmo jeito. A ferramenta certa depende do material. Em Python, a operação certa depende do tipo: somar faz sentido para números, grudar faz sentido para textos. Quando você pede a operação errada para o material errado, ele te avisa em vez de fingir que deu certo."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Os quatro tipos que importam agora:"
+    },
+    {
+      "tipo": "tabela",
+      "conteudo": "| Tipo | O que representa | Como se escreve |\n|---|---|---|\n| `str` | texto (*string*) | `\"Dojo\"` ou `'Dojo'` |\n| `int` | número inteiro | `42` , `-7` , `0` |\n| `float` | número com decimal | `3.5` , `-0.2` , `2.0` |\n| `bool` | verdadeiro ou falso | `True` , `False` |"
+    },
+    {
+      "tipo": "aviso",
+      "conteudo": "Decimal em Python usa **ponto**, não vírgula: `3.5` e não `3,5`. Escrever `3,5` não dá erro — vira duas coisas separadas, um 3 e um 5, e seu programa passa a fazer algo diferente do que você quis, em silêncio."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Existe uma ordem para revelar o tipo de qualquer valor: a função `type()`."
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "print(type(\"42\"))\nprint(type(42))\nprint(type(4.2))\nprint(type(True))"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "<class 'str'>\n<class 'int'>\n<class 'float'>\n<class 'bool'>"
+    },
+    {
+      "tipo": "dica",
+      "conteudo": "`type()` é sua lanterna. Toda vez que o programa fizer algo inexplicável, imprima o tipo das variáveis envolvidas. Na esmagadora maioria das vezes, uma delas é `str` quando deveria ser `int`."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "**Parte 2: por que `\"42\"` e `42` são coisas diferentes.** O primeiro é texto que por acaso tem a aparência de número; o segundo é número de verdade. A diferença fica evidente com o `+`:"
+    },
+    {
+      "conteudo": "Antes de rodar: quanto da `\"42\" + \"1\"`?",
+      "opcoes": [
+        "43",
+        "421",
+        "erro"
+      ],
+      "correta": 1,
+      "comentario": "Sao duas strings, entao `+` gruda em vez de somar. Para somar seria preciso converter antes.",
+      "tipo": "previsao"
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "print(\"42\" + \"1\")\nprint(42 + 1)"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "421\n43"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Entre strings, `+` **concatena** (gruda). Entre números, `+` **soma**. Mesmo símbolo, comportamentos diferentes conforme o material. Isso não é inconsistência — é o mesmo princípio da analogia da oficina."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "O `*` também muda de comportamento, e o resultado surpreende:"
+    },
+    {
+      "conteudo": "E `\"ha\" * 3`? Texto vezes numero.",
+      "opcoes": [
+        "TypeError",
+        "hahaha",
+        "ha3"
+      ],
+      "correta": 1,
+      "comentario": "Multiplicar texto por numero repete o texto. Parece curiosidade, mas vira um bug classico com input().",
+      "tipo": "previsao"
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "print(\"ha\" * 3)\nprint(7 * 3)"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "hahaha\n21"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Texto vezes número repete o texto. Parece curiosidade, mas é a origem de um bug clássico que você vai ver na quest sobre `input`."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "**Parte 3: conversão.** Três funções transformam um tipo em outro: `int()`, `float()` e `str()`."
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "texto = \"30\"\nnumero = int(texto)\nprint(numero + 1)\nprint(float(\"2.5\") + 0.5)\nprint(\"nivel \" + str(7))"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "31\n3.0\nnivel 7"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Repare na conversão de `int` para `float` e vice-versa — ela também acontece sozinha quando você mistura os dois numa conta:"
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "print(2 + 3.0)\nprint(type(2 + 3.0))"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "5.0\n<class 'float'>"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Python promove o inteiro a decimal para não perder precisão. Já entre texto e número, ele **não** promove nada — e é aí que reclama."
+    },
+    {
+      "conteudo": "`int(9.9)` — o que devolve?",
+      "opcoes": [
+        "10, arredondando",
+        "9, cortando a parte decimal",
+        "9.9"
+      ],
+      "correta": 1,
+      "comentario": "`int()` corta, nao arredonda. Para arredondar de verdade existe `round()`.",
+      "tipo": "previsao"
+    },
+    {
+      "tipo": "aviso",
+      "conteudo": "`int()` aplicado a um decimal **corta** a parte fracionária, não arredonda: `int(9.9)` resulta em 9, não 10. Para arredondar de verdade existe `round()`."
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "print(int(9.9))\nprint(round(9.9))\nprint(round(2.4))"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "9\n10\n2"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "**Parte 4: o booleano.** `True` e `False` parecem inúteis agora, mas são o combustível de toda decisão que seu programa vai tomar no módulo 3. Duas regras: primeira letra maiúscula, e sem aspas."
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "concluiu = True\nprint(concluiu)\nprint(type(concluiu))\nprint(type(\"True\"))"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "True\n<class 'bool'>\n<class 'str'>"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "A última linha mostra a pegadinha: `\"True\"` com aspas é apenas um texto de quatro letras, sem nenhum poder de decisão."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "**Parte 5: os erros de tipo.**"
+    },
+    {
+      "conteudo": "`print(\"nivel \" + 3)` — qual erro?",
+      "opcoes": [
+        "ValueError",
+        "TypeError",
+        "nenhum, imprime nivel 3"
+      ],
+      "correta": 1,
+      "comentario": "Os tipos sao incompativeis para o `+`. Python nao adivinha se voce quer somar ou grudar.",
+      "tipo": "previsao"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "**Erro 1: misturar texto e número no `+`.**"
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "print(\"nivel \" + 3)"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "Traceback (most recent call last):\n  File \"teste.py\", line 1, in <module>\n    print(\"nivel \" + 3)\n          ~~~~~~~~~^~~\nTypeError: can only concatenate str (not \"int\") to str"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Traduzindo: *só é possível concatenar str com str, e você passou um int*. Python se recusa a adivinhar se você queria `\"nivel 3\"` ou uma soma. A correção é `\"nivel \" + str(3)`."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "**Erro 2: converter algo que não é número.**"
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "print(int(\"dez\"))"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "Traceback (most recent call last):\n  File \"teste.py\", line 1, in <module>\n    print(int(\"dez\"))\n          ^^^^^^^^^^\nValueError: invalid literal for int() with base 10: 'dez'"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Note a diferença fina entre os dois erros: em `TypeError`, o **tipo** do valor está errado. Em `ValueError`, o tipo está certo (é uma string, que é o que `int()` aceita) mas o **conteúdo** não serve. Saber distinguir isso acelera muito o diagnóstico."
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "**Erro 3: decimal com vírgula.**"
+    },
+    {
+      "tipo": "codigo",
+      "conteudo": "print(float(\"3,5\"))"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "Traceback (most recent call last):\n  File \"teste.py\", line 1, in <module>\n    print(float(\"3,5\"))\n          ^^^^^^^^^^^^\nValueError: could not convert string to float: '3,5'"
+    },
+    {
+      "tipo": "pratica",
+      "conteudo": "Crie `conversao.py`. Partindo das variáveis abaixo, exatamente como estão, imprima o total de XP somado corretamente e a média por missão com uma casa decimal. Dica: os valores vieram como texto de propósito.\n\n```python\nxp_missao_1 = \"120\"\nxp_missao_2 = \"80\"\nmissoes = 2\n```\n\nSaída esperada:\n\n```\nTotal de XP: 200\nMedia por missao: 100.0\n```"
+    },
+    {
+      "tipo": "solucao",
+      "conteudo": "# Os XP chegaram como texto e precisam virar numero antes de somar\nxp_missao_1 = \"120\"\nxp_missao_2 = \"80\"\nmissoes = 2\n\ntotal = int(xp_missao_1) + int(xp_missao_2)\nmedia = total / missoes\n\nprint(\"Total de XP:\", total)\nprint(\"Media por missao:\", media)"
+    },
+    {
+      "tipo": "saida",
+      "conteudo": "Total de XP: 200\nMedia por missao: 100.0"
+    },
+    {
+      "tipo": "texto",
+      "conteudo": "Duas coisas a observar. Se você tivesse somado sem converter, o resultado seria `12080` — a concatenação dos textos, sem nenhum erro na tela. Bug silencioso é pior que erro. E a média saiu `100.0`, com decimal, porque a divisão com `/` sempre produz `float`. Isso é assunto da próxima quest."
+    },
+    {
+      "tipo": "resumo",
+      "conteudo": "| Item | Significado |\n|---|---|\n| `str` | texto, entre aspas |\n| `int` | inteiro |\n| `float` | decimal, com ponto |\n| `bool` | `True` ou `False`, sem aspas |\n| `type(x)` | revela o tipo de `x` |\n| `+` entre str | concatena |\n| `+` entre números | soma |\n| `\"ha\" * 3` | repete o texto |\n| `int()` `float()` `str()` | convertem |\n| `int(9.9)` | corta e vira 9 |\n| `round(9.9)` | arredonda e vira 10 |\n| `TypeError` | tipo errado para a operação |\n| `ValueError` | tipo certo, conteúdo inválido |"
+    }
+  ],
+  "prova": [
+    {
+      "pergunta": "Qual o resultado de `\"7\" + \"7\"`?",
+      "alternativas": [
+        "14",
+        "77",
+        "7 7",
+        "TypeError"
+      ],
+      "correta": 1,
+      "explicacao": "São duas strings, então `+` concatena. Para somar seria preciso `int(\"7\") + int(\"7\")`."
+    },
+    {
+      "pergunta": "Qual linha causa TypeError?",
+      "alternativas": [
+        "print(\"nivel \" + str(3))",
+        "print(\"nivel \" + 3)",
+        "print(\"nivel \" + \"3\")",
+        "print(3 + 3)"
+      ],
+      "correta": 1,
+      "explicacao": "Concatenar exige str dos dois lados. Python não converte sozinho porque não sabe se você quer texto ou soma."
+    },
+    {
+      "pergunta": "O que `int(7.8)` produz?",
+      "alternativas": [
+        "8",
+        "7",
+        "7.8",
+        "ValueError"
+      ],
+      "correta": 1,
+      "explicacao": "`int()` descarta a parte decimal em vez de arredondar. Para obter 8 use `round(7.8)`."
+    },
+    {
+      "pergunta": "Qual a diferença entre TypeError e ValueError?",
+      "alternativas": [
+        "São o mesmo erro com nomes diferentes",
+        "TypeError é o tipo errado para a operação; ValueError é o tipo certo com conteúdo inválido",
+        "TypeError só acontece com números",
+        "ValueError acontece antes do programa rodar"
+      ],
+      "correta": 1,
+      "explicacao": "`\"a\" + 1` é TypeError (materiais incompatíveis). `int(\"a\")` é ValueError (material certo, conteúdo impróprio)."
+    },
+    {
+      "pergunta": "Qual o tipo de `2 + 3.0`?",
+      "alternativas": [
+        "int",
+        "float",
+        "str",
+        "dá erro"
+      ],
+      "correta": 1,
+      "explicacao": "Ao misturar inteiro com decimal, Python promove tudo a float para não perder precisão. O resultado é 5.0."
+    },
+    {
+      "pergunta": "O que imprime `print(type(\"True\"))`?",
+      "alternativas": [
+        "<class 'bool'>",
+        "<class 'str'>",
+        "True",
+        "SyntaxError"
+      ],
+      "correta": 1,
+      "explicacao": "Com aspas é apenas um texto de quatro letras. O booleano de verdade se escreve `True`, sem aspas."
+    }
+  ],
+  "etapas": [
+    {
+      "titulo": "Os quatro tipos",
+      "de": 0,
+      "ate": 9,
+      "gancho": "Texto, inteiro, decimal e booleano — e o que cada um permite."
+    },
+    {
+      "titulo": "O mesmo sinal, dois sentidos",
+      "de": 10,
+      "ate": 18,
+      "gancho": "Por que `+` as vezes soma e as vezes gruda."
+    },
+    {
+      "titulo": "Converter de um para outro",
+      "de": 19,
+      "ate": 28,
+      "gancho": "int(), float() e str(): quando cada um serve."
+    },
+    {
+      "titulo": "Verdadeiro ou falso",
+      "de": 29,
+      "ate": 34,
+      "gancho": "O tipo que parece inutil agora e move tudo no modulo 3."
+    },
+    {
+      "titulo": "Tipo errado, conteudo errado",
+      "de": 35,
+      "ate": 47,
+      "gancho": "A diferenca fina entre TypeError e ValueError."
+    },
+    {
+      "titulo": "Sua vez",
+      "de": 48,
+      "ate": 51,
+      "gancho": "Some valores que chegaram como texto."
+    }
+  ]
+}
