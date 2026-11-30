@@ -1,0 +1,51 @@
+# Dependências
+node_modules/
+
+# Variáveis de ambiente / segredos (Supabase keys, etc.)
+.env
+.env.*
+!.env.example
+
+# Supabase (CLI local)
+.supabase/
+supabase/.temp/
+supabase/.branches/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+logs/
+
+# Arquivos temporários
+*.tmp
+*.temp
+*.swp
+*.swo
+*.bak
+*~
+.cache/
+tmp/
+temp/
+
+# Build / saída
+dist/
+build/
+.vite/
+
+# Sistema operacional
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# Editores / IDEs
+.vscode/
+.idea/
+*.sublime-workspace

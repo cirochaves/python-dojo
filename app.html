@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>O DOJO</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/dojo.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <h1 class="h1-small">O DOJO</h1>
+    <button class="btn ghost" id="logout" type="button">Sair</button>
+  </div>
+
+  <div class="panel">
+    <div class="hero">
+      <div class="sigil"><span id="sigil-letter"></span><img id="sigil-img" alt="" onerror="this.remove()"></div>
+      <div class="lvl-gem" id="lvl-gem"><span><i id="lvl-num">1</i><b>nível</b></span></div>
+      <div class="hinfo">
+        <div class="hname" id="hname">Carregando…</div>
+        <div class="htitle" id="hlevel"></div>
+        <div class="xpbar"><i id="xpfill" style="width:0%"></i></div>
+        <div class="xpl"><span id="xpnow"></span><span id="xpnext"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="mapa"></div>
+
+  <p class="msg hide" id="msg"></p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/markdown.js"></script>
+<script src="js/conteudo.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

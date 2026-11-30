@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>O DOJO — entrar</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/dojo.css">
+</head>
+<body>
+<div class="wrap wrap-narrow">
+  <h1>O DOJO</h1>
+  <p class="tag">Jala University · a jornada começa aqui</p>
+
+  <div class="panel">
+    <div class="tabs">
+      <button class="tabbtn on" id="tab-in" type="button">Entrar</button>
+      <button class="tabbtn" id="tab-up" type="button">Criar conta</button>
+    </div>
+
+    <form id="form-in">
+      <label class="lbl" for="in-email">E-mail</label>
+      <input class="inp" id="in-email" type="email" autocomplete="email" required>
+      <label class="lbl" for="in-pass">Senha</label>
+      <input class="inp" id="in-pass" type="password" autocomplete="current-password" required>
+      <button class="btn btn-full" id="btn-in" type="submit">Entrar no dojo</button>
+    </form>
+
+    <form id="form-up" class="hide">
+      <label class="lbl" for="up-name">Nome (como aparece no ranking)</label>
+      <input class="inp" id="up-name" type="text" autocomplete="name" required>
+      <label class="lbl" for="up-email">E-mail</label>
+      <input class="inp" id="up-email" type="email" autocomplete="email" required>
+      <label class="lbl" for="up-pass">Senha (mínimo 6 caracteres)</label>
+      <input class="inp" id="up-pass" type="password" autocomplete="new-password" minlength="6" required>
+      <button class="btn btn-full" id="btn-up" type="submit">Criar conta</button>
+    </form>
+
+    <p class="msg hide" id="msg"></p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

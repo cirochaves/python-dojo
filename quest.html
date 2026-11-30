@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>O DOJO — quest</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/dojo.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="btn ghost" href="app.html">← Mapa</a>
+    <span class="qmod" id="qmod"></span>
+  </div>
+
+  <div id="carregando" class="panel"><p class="ph">Desenrolando o pergaminho…</p></div>
+
+  <!-- LIÇÃO -->
+  <div id="tela-licao" class="hide">
+    <div class="panel qhead">
+      <span class="selo" id="qselo"></span>
+      <h1 class="qtitulo" id="qtitulo"></h1>
+      <p class="qresumo" id="qresumo"></p>
+      <p class="qchamada hide" id="qchamada"></p>
+    </div>
+
+    <!-- navegação por etapas (oculta se a quest não tiver etapas) -->
+    <div class="panel etapa-nav hide" id="etapa-nav">
+      <div class="etapa-topo">
+        <span class="etapa-num" id="etapa-num"></span>
+        <button class="btn ghost btn-mini" id="recomecar" type="button">Recomeçar</button>
+      </div>
+      <div class="etapa-tit" id="etapa-tit"></div>
+      <div class="pbar"><i id="etapa-fill"></i></div>
+    </div>
+
+    <div id="blocos"></div>
+
+    <div class="panel acoes">
+      <p class="gancho hide" id="gancho"></p>
+      <p class="ph hide" id="aviso-prova">Leu com calma? A prova são <span id="qtdperg"></span> perguntas.</p>
+      <div class="etapa-botoes">
+        <button class="btn ghost hide" id="voltar-etapa" type="button">← Voltar</button>
+        <button class="btn btn-full" id="ir-prova" type="button">Enfrentar a prova</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROVA -->
+  <div id="tela-prova" class="hide">
+    <div class="panel">
+      <div class="ptitle">Prova · <span id="pnum"></span></div>
+      <div class="pbar"><i id="pfill"></i></div>
+      <p class="perg" id="perg"></p>
+      <div id="alts"></div>
+      <div class="feedback hide" id="feedback"></div>
+      <button class="btn btn-full hide" id="proxima" type="button">Próxima</button>
+    </div>
+  </div>
+
+  <!-- RESULTADO -->
+  <div id="tela-fim" class="hide">
+    <div class="panel fim">
+      <div class="selo-xp" id="selo-xp"></div>
+      <h2 class="fimtit" id="fimtit"></h2>
+      <div class="fim-xp hide" id="fim-xp">
+        <div class="xpbar"><i id="fim-xpfill"></i></div>
+        <span class="fim-xpl" id="fim-xpl"></span>
+      </div>
+      <p class="fimsub" id="fimsub"></p>
+      <div id="fim-acoes"></div>
+    </div>
+  </div>
+
+  <p class="msg hide" id="msg"></p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/markdown.js"></script>
+<script src="js/conteudo.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/quest.js"></script>
+</body>
+</html>
